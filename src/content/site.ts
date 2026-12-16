@@ -1,0 +1,180 @@
+import portraitPlaceholder from '@/assets/images/portrait-placeholder.svg';
+
+export type ImageRef = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type YouTubeClipSource = {
+  type: 'youtube';
+  videoId: string;
+  start?: number;
+};
+
+// Discriminated union so other source types (self-hosted file, HLS) can be added later
+// without touching any section.
+export type ClipSource = YouTubeClipSource;
+
+export type Clip = {
+  id: string;
+  title: string;
+  role?: string;
+  year?: number;
+  description?: string;
+  source: ClipSource;
+  poster?: ImageRef;
+};
+
+export type AwardResult = 'win' | 'nominee' | 'honor';
+
+export type Award = {
+  id: string;
+  title: string;
+  project?: string;
+  org?: string;
+  year: number;
+  result?: AwardResult;
+  url?: string;
+};
+
+export type SiteContent = {
+  person: {
+    name: string;
+    tagline: string;
+    photo: ImageRef;
+  };
+  bio: string[];
+  clips: Clip[];
+  awards: Award[];
+  contact: {
+    email: string;
+    links: { label: string; url: string }[];
+    note?: string;
+  };
+};
+
+export type SiteLabels = {
+  skipToContent: string;
+  navAriaLabel: string;
+  sections: {
+    hero: string;
+    reel: string;
+    bio: string;
+    awards: string;
+    contact: string;
+  };
+  clipPlayPrefix: string;
+  awardResults: Record<AwardResult, string>;
+  footerNote: string;
+};
+
+export const siteLabels: SiteLabels = {
+  skipToContent: 'Skip to content',
+  navAriaLabel: 'Primary navigation',
+  sections: {
+    hero: 'Overview',
+    reel: 'Selected Work',
+    bio: 'About',
+    awards: 'Awards & Honors',
+    contact: 'Contact',
+  },
+  clipPlayPrefix: 'Play',
+  awardResults: {
+    win: 'Winner',
+    nominee: 'Nominee',
+    honor: 'Honor',
+  },
+  footerNote: 'Portfolio skeleton — replace placeholder content in src/content/site.ts.',
+};
+
+export const siteContent: SiteContent = {
+  person: {
+    name: 'Placeholder Name',
+    tagline: 'Sound Designer & Re-Recording Mixer — Film, Animation, and Interactive Media',
+    photo: {
+      src: portraitPlaceholder,
+      alt: 'Portrait placeholder for Placeholder Name',
+      width: 600,
+      height: 750,
+    },
+  },
+  bio: [
+    'Placeholder Name is a sound designer and audio engineer working across narrative film, animation, and interactive installations. This is placeholder biography copy to establish reading measure, line height, and section rhythm.',
+    'Based in Placeholder City, their work focuses on bespoke foley recording, spatial mixing, and electro-acoustic scoring. Replace these paragraphs in src/content/site.ts when real copy is ready.',
+  ],
+  clips: [
+    {
+      id: 'clip-01',
+      title: 'Placeholder Film Reel I',
+      role: 'Supervising Sound Editor & Mixer',
+      year: 2025,
+      description: 'Placeholder description for a narrative short featuring exterior ambience and foley.',
+      // Public YouTube API demo ID used as placeholder
+      source: { type: 'youtube', videoId: 'M7lc1UVf-VE' },
+    },
+    {
+      id: 'clip-02',
+      title: 'Placeholder Animation Study',
+      role: 'Sound Designer',
+      year: 2024,
+      description: 'Placeholder description for an animated sequence starting at a cued timestamp.',
+      // Public Blender Foundation demo ID used as placeholder
+      source: { type: 'youtube', videoId: 'aqz-KE-bpKQ', start: 15 },
+    },
+    {
+      id: 'clip-03',
+      title: 'Placeholder Installation Excerpt',
+      role: 'Spatial Audio Engineer',
+      year: 2023,
+      description: 'Placeholder description for a multi-channel gallery sound piece.',
+      // Public Blender Foundation demo ID used as placeholder
+      source: { type: 'youtube', videoId: 'YE7VzlLtp-4' },
+    },
+  ],
+  awards: [
+    {
+      id: 'award-01',
+      title: 'Best Sound Design — Short Film',
+      project: 'Placeholder Film Reel I',
+      org: 'Placeholder Film Festival',
+      year: 2025,
+      result: 'win',
+      url: 'https://example.com/awards/festival-2025',
+    },
+    {
+      id: 'award-02',
+      title: 'Outstanding Achievement in Sound Editing',
+      project: 'Placeholder Animation Study',
+      org: 'Placeholder Audio Guild',
+      year: 2024,
+      result: 'nominee',
+      url: 'https://example.com/awards/guild-2024',
+    },
+    {
+      id: 'award-03',
+      title: 'Jury Citation for Sonic Architecture',
+      project: 'Placeholder Installation Excerpt',
+      org: 'Placeholder Sound Biennale',
+      year: 2023,
+      result: 'honor',
+    },
+    {
+      id: 'award-04',
+      title: 'Official Selection — Sound Showcase',
+      project: 'Placeholder Documentary',
+      org: 'Placeholder Media Arts',
+      year: 2022,
+    },
+  ],
+  contact: {
+    email: 'hello@example.com',
+    note: 'Available for select film, animation, and installation commissions.',
+    links: [
+      { label: 'IMDb', url: 'https://example.com/imdb' },
+      { label: 'Vimeo', url: 'https://example.com/vimeo' },
+      { label: 'LinkedIn', url: 'https://example.com/linkedin' },
+    ],
+  },
+};
