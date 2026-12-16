@@ -1,0 +1,95 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cardTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.button {
+  min-height: var(--size-hit-min);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.revealBox {
+  min-height: var(--size-demo-box);
+  padding: var(--space-3);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--color-bg);
+  display: grid;
+  place-items: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.progressTrack {
+  min-height: var(--size-demo-box);
+  padding: var(--space-3);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+}
+
+.progressBar {
+  width: 100%;
+  height: var(--size-meter-height);
+  background-color: var(--color-accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+}
+
+.pointerBox {
+  position: relative;
+  min-height: var(--size-demo-box);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.pointerDot {
+  position: absolute;
+  top: calc(var(--pointer-y, 0.5) * 100%);
+  left: calc(var(--pointer-x, 0.5) * 100%);
+  width: var(--size-pointer-dot);
+  height: var(--size-pointer-dot);
+  transform: translate(-50%, -50%);
+  background-color: var(--color-accent);
+}

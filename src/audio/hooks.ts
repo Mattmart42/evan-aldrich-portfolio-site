@@ -43,7 +43,9 @@ export function useAudio(): UseAudioResult {
 
 export function useSound(id: string, defaultOpts?: PlayOptions): (opts?: PlayOptions) => SoundHandle {
   const optsRef = useRef(defaultOpts);
-  optsRef.current = defaultOpts;
+  useEffect(() => {
+    optsRef.current = defaultOpts;
+  }, [defaultOpts]);
 
   return useCallback(
     (overrideOpts?: PlayOptions) => audioEngine.play(id, { ...optsRef.current, ...overrideOpts }),
@@ -53,7 +55,9 @@ export function useSound(id: string, defaultOpts?: PlayOptions): (opts?: PlayOpt
 
 export function useAudioLevel(callback: (level: number) => void, enabled = true): void {
   const callbackRef = useRef(callback);
-  callbackRef.current = callback;
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
 
   useEffect(() => {
     if (!enabled) return;

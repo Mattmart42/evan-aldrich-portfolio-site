@@ -1,20 +1,11 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type Lenis from 'lenis';
 import { loadGsap, loadLenis } from './gsapLoader';
+import { MotionContext } from './motionContext';
 import { prefersReducedMotion } from './tokens';
 import { usePointerVars } from './usePointerVars';
 
 const MS_PER_SECOND = 1000;
-
-export type MotionContextValue = {
-  lenis: Lenis | null;
-  smoothScrollActive: boolean;
-};
-
-const MotionContext = createContext<MotionContextValue>({
-  lenis: null,
-  smoothScrollActive: false,
-});
 
 export type MotionProviderProps = {
   smoothScroll?: boolean;
@@ -102,12 +93,4 @@ export function MotionProvider({
       {children}
     </MotionContext.Provider>
   );
-}
-
-export function useMotion(): MotionContextValue {
-  return useContext(MotionContext);
-}
-
-export function useLenis(): Lenis | null {
-  return useContext(MotionContext).lenis;
 }

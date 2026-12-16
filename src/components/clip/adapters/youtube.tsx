@@ -44,7 +44,9 @@ export function YouTubeAdapter({
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
   const callbacksRef = useRef({ onPlay, onPause, onEnd });
-  callbacksRef.current = { onPlay, onPause, onEnd };
+  useEffect(() => {
+    callbacksRef.current = { onPlay, onPause, onEnd };
+  }, [onPlay, onPause, onEnd]);
 
   useEffect(() => {
     if (!isActivated || !iframeRef.current) return;

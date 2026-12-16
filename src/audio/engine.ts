@@ -104,7 +104,6 @@ function createAudioContext(): AudioContext | null {
 class AudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private limiter: DynamicsCompressorNode | null = null;
   private analyser: AnalyserNode | null = null;
   private buses: Record<AudioBusName, BusNodes> | null = null;
 
@@ -206,7 +205,6 @@ class AudioEngine {
 
     this.ctx = ctx;
     this.masterGain = masterGain;
-    this.limiter = limiter;
     this.analyser = analyser;
     this.buses = buses;
     this.waveformBuffer = new Float32Array(new ArrayBuffer(analyser.fftSize * 4));

@@ -1,4 +1,5 @@
-export { MotionProvider, useMotion, useLenis, type MotionContextValue, type MotionProviderProps } from './MotionProvider';
+export { MotionProvider, type MotionProviderProps } from './MotionProvider';
+export { useMotion, useLenis, type MotionContextValue } from './motionContext';
 export { loadGsap, loadLenis, type LoadedGsap } from './gsapLoader';
 export {
   readMotionTokens,
