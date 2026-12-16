@@ -78,6 +78,12 @@
   --size-swatch: 3rem;
   --size-portrait-max: 20rem;
   --size-frame-max: 72rem;
+  --size-dialog-max: 28rem;
+  --size-meter-height: 0.75rem;
+  --size-spectrum-height: 6rem;
+  --size-demo-box: 10rem;
+  --size-scroll-demo: 16rem;
+  --size-pointer-dot: 0.75rem;
 
   /* Shadows (neutral default: none) */
   --shadow-none: none;
@@ -91,10 +97,12 @@
   --section-gap: var(--space-8);
 
   /* Z-index scale */
+  --z-stage: -1;
   --z-base: 0;
   --z-raised: 10;
   --z-nav: 100;
   --z-overlay: 200;
+  --z-modal: 250;
   --z-skip: 300;
 
   /* Motion (defined for V2; minimal use in V1) */
