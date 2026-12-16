@@ -1,0 +1,59 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background-color: var(--color-overlay-bg);
+}
+
+.dialog {
+  width: 100%;
+  max-width: var(--size-dialog-max);
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: var(--border-thin) solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.description {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: var(--size-hit-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-thin) solid var(--color-border);
+  cursor: pointer;
+}
+
+.primaryButton {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.secondaryButton {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}

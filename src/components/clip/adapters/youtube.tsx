@@ -1,5 +1,7 @@
-import { useState, type SyntheticEvent } from 'react';
+import { useEffect, useId, useRef, useState, type SyntheticEvent } from 'react';
 import type { YouTubeClipSource } from '@/content/site';
+import { clipCoordinator } from '../clipCoordinator';
+import { loadYouTubeIframeApi, YT_PLAYER_STATE, type YTPlayerInstance } from '../youtubeApi';
 import type { ClipAdapterProps } from './types';
 import styles from '../ClipPlayer.module.css';
 
@@ -16,7 +18,11 @@ function getYouTubeEmbedUrl(source: YouTubeClipSource): string {
     autoplay: '1',
     rel: '0',
     playsinline: '1',
+    enablejsapi: '1',
   });
+  if (typeof window !== 'undefined' && window.location.origin) {
+    params.set('origin', window.location.origin);
+  }
   if (typeof source.start === 'number' && source.start > 0) {
     params.set('start', String(Math.floor(source.start)));
   }
@@ -28,13 +34,82 @@ export function YouTubeAdapter({
   playLabel,
   source,
   poster,
+  onPlay,
+  onPause,
+  onEnd,
 }: ClipAdapterProps<YouTubeClipSource>) {
+  const instanceId = useId();
   const [isActivated, setIsActivated] = useState(false);
   const [useFallbackThumb, setUseFallbackThumb] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerRef = useRef<YTPlayerInstance | null>(null);
+  const callbacksRef = useRef({ onPlay, onPause, onEnd });
+  useEffect(() => {
+    callbacksRef.current = { onPlay, onPause, onEnd };
+  }, [onPlay, onPause, onEnd]);
+
+  useEffect(() => {
+    if (!isActivated || !iframeRef.current) return;
+
+    let disposed = false;
+    const iframeEl = iframeRef.current;
+
+    const controller = {
+      id: instanceId,
+      pause: () => {
+        playerRef.current?.pauseVideo?.();
+      },
+    };
+
+    // Optimistically claim active slot & duck on activation while API loads.
+    clipCoordinator.notifyPlay(controller);
+    callbacksRef.current.onPlay?.();
+
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (disposed || !iframeEl.isConnected) return;
+
+        playerRef.current = new YT.Player(iframeEl, {
+          events: {
+            onStateChange: (event) => {
+              if (disposed) return;
+              switch (event.data) {
+                case YT_PLAYER_STATE.PLAYING:
+                  clipCoordinator.notifyPlay(controller);
+                  callbacksRef.current.onPlay?.();
+                  break;
+                case YT_PLAYER_STATE.PAUSED:
+                  clipCoordinator.notifyInactive(instanceId);
+                  callbacksRef.current.onPause?.();
+                  break;
+                case YT_PLAYER_STATE.ENDED:
+                  clipCoordinator.notifyInactive(instanceId);
+                  callbacksRef.current.onEnd?.();
+                  break;
+                default:
+                  break;
+              }
+            },
+          },
+        });
+      })
+      .catch(() => {
+        // Fallback: iframe still plays natively even if YT IFrame API script is blocked.
+      });
+
+    return () => {
+      disposed = true;
+      clipCoordinator.notifyInactive(instanceId);
+      playerRef.current?.destroy?.();
+      playerRef.current = null;
+    };
+  }, [isActivated, instanceId]);
 
   if (isActivated) {
     return (
       <iframe
+        ref={iframeRef}
+        id={instanceId}
         className={styles.frame}
         src={getYouTubeEmbedUrl(source)}
         title={title}

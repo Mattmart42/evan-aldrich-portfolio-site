@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
 import { siteContent, siteLabels } from '@/content/site';
 import { sections } from '@/site/sections';
+import { AudioProvider, EnterGate } from '@/audio';
+import { MotionProvider } from '@/motion';
+import { StageLayer } from '@/layers';
 import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
 import { ClipPlayer } from '@/components/clip/ClipPlayer';
+import { MotionLab } from './MotionLab';
+import { StageLab } from './StageLab';
+import { AudioLab } from './AudioLab';
 import styles from './Playground.module.css';
 
 type ThemeMode = 'dark' | 'light';
@@ -87,6 +93,7 @@ function readComputedTokens(names: readonly string[]): Record<string, string> {
 
 export function Playground() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [gateOpen, setGateOpen] = useState(false);
   const [tokenValues, setTokenValues] = useState<Record<string, string>>(() =>
     readComputedTokens(ALL_TOKENS),
   );
@@ -105,8 +112,12 @@ export function Playground() {
   const timedClip = siteContent.clips[1] ?? siteContent.clips[0];
 
   return (
-    <div className={styles.page}>
-      <header className={styles.toolbar}>
+    <AudioProvider enableGestureUnlock={false} audioReactiveVars={true} enableDeclarativeSounds={true}>
+      <MotionProvider smoothScroll={false} pointerVars={true}>
+        <StageLayer />
+
+        <div className={styles.page} inert={gateOpen ? true : undefined}>
+          <header className={styles.toolbar}>
         <div className={styles.toolbarInner}>
           <h1 className={styles.title}>Design System Playground</h1>
           <div className={styles.themeGroup} role="group" aria-label="Theme switcher">
@@ -229,6 +240,21 @@ export function Playground() {
         </section>
 
         <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Motion Lab</h2>
+          <MotionLab />
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Stage Lab</h2>
+          <StageLab />
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Audio Lab</h2>
+          <AudioLab onOpenEnterGate={() => setGateOpen(true)} />
+        </section>
+
+        <section className={styles.panel}>
           <h2 className={styles.panelHeading}>Isolated Sections</h2>
           <div className={styles.sectionStack}>
             <div className={styles.sectionFrame}>
@@ -259,6 +285,17 @@ export function Playground() {
           </div>
         </section>
       </main>
-    </div>
+        </div>
+
+        <EnterGate
+          open={gateOpen}
+          title={siteLabels.audio.enterGateTitle}
+          description={siteLabels.audio.enterGateDescription}
+          enterWithSoundLabel={siteLabels.audio.enterWithSound}
+          enterSilentlyLabel={siteLabels.audio.enterSilently}
+          onDismiss={() => setGateOpen(false)}
+        />
+      </MotionProvider>
+    </AudioProvider>
   );
 }

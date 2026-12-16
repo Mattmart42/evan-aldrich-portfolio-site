@@ -5,4 +5,7 @@ export type ClipAdapterProps<TSource extends ClipSource = ClipSource> = {
   playLabel: string;
   source: TSource;
   poster?: ImageRef;
+  onPlay?: () => void;
+  onPause?: () => void;
+  onEnd?: () => void;
 };

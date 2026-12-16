@@ -23,6 +23,7 @@ Static portfolio site for a sound designer and audio engineer, built with Vite, 
 | Colors and light/dark theme tokens | `src/styles/tokens.css` |
 | Typography, spacing, radii, motion tokens | `src/styles/tokens.css` |
 | Section order or visibility | `src/site/sections.ts` |
+| Experience flags (`smoothScroll`, `enterGate`, `muteToggle`, `stageLayer`, `audioReactiveVars`, `pointerVars`) | `src/experience/config.ts` |
 | SEO title, description, canonical URL, OG image | `src/content/meta.json` (plus `public/robots.txt` and `public/sitemap.xml`) |
 
 ## Adding a clip
@@ -61,6 +62,13 @@ Add one object to `siteContent.awards` in `src/content/site.ts`:
 - `AGENTS.md`: Permanent standing rules, architecture map, and workflow for humans and agents.
 - `briefs/`: One-time build briefs (e.g., `BUILD_V1.md`, `BUILD_V2.md`).
 - `DESIGN.md`: Human-owned creative direction (layout, color, typography, motion, sound).
+
+## Module documentation
+
+- [Motion (`src/motion/README.md`)](src/motion/README.md) — `MotionProvider`, `useReveal`, `useScrollProgress`, `usePointerVars`, `readMotionTokens`
+- [Stage layer (`src/layers/README.md`)](src/layers/README.md) — `StageLayer`, `registerScene`, `unregisterScene`, `signalScene`
+- [Audio engine (`src/audio/README.md`)](src/audio/README.md) — `audioEngine`, `AudioProvider`, `useAudio`, `EnterGate`, `MuteToggle`, iOS/YouTube notes
+- [Audio assets (`public/audio/README.md`)](public/audio/README.md) — recommended formats, file sizes, LUFS targets, naming
 
 ## Deployment (Cloudflare)
 

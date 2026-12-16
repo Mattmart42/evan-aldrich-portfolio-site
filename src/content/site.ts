@@ -68,6 +68,16 @@ export type SiteLabels = {
   clipPlayPrefix: string;
   awardResults: Record<AwardResult, string>;
   footerNote: string;
+  audio: {
+    muteLabel: string;
+    unmuteLabel: string;
+    soundOnText: string;
+    soundOffText: string;
+    enterGateTitle: string;
+    enterGateDescription: string;
+    enterWithSound: string;
+    enterSilently: string;
+  };
 };
 
 export const siteLabels: SiteLabels = {
@@ -87,6 +97,16 @@ export const siteLabels: SiteLabels = {
     honor: 'Honor',
   },
   footerNote: 'Portfolio skeleton — replace placeholder content in src/content/site.ts.',
+  audio: {
+    muteLabel: 'Mute sound',
+    unmuteLabel: 'Unmute sound',
+    soundOnText: 'Sound: On',
+    soundOffText: 'Sound: Off',
+    enterGateTitle: 'Audio experience',
+    enterGateDescription: 'This site includes optional sound. Choose how you would like to enter.',
+    enterWithSound: 'Enter with sound',
+    enterSilently: 'Enter silently',
+  },
 };
 
 export const siteContent: SiteContent = {

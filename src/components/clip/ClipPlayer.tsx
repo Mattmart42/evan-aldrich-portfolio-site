@@ -7,12 +7,33 @@ export type ClipPlayerProps = {
   playLabel: string;
   source: ClipSource;
   poster?: ImageRef;
+  onPlay?: () => void;
+  onPause?: () => void;
+  onEnd?: () => void;
 };
 
-function renderAdapter({ title, playLabel, source, poster }: ClipPlayerProps) {
+function renderAdapter({
+  title,
+  playLabel,
+  source,
+  poster,
+  onPlay,
+  onPause,
+  onEnd,
+}: ClipPlayerProps) {
   switch (source.type) {
     case 'youtube':
-      return <YouTubeAdapter title={title} playLabel={playLabel} source={source} poster={poster} />;
+      return (
+        <YouTubeAdapter
+          title={title}
+          playLabel={playLabel}
+          source={source}
+          poster={poster}
+          onPlay={onPlay}
+          onPause={onPause}
+          onEnd={onEnd}
+        />
+      );
   }
 }
 
