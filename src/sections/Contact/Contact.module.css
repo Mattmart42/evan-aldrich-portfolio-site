@@ -1,0 +1,36 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.note {
+  max-width: var(--prose-max);
+  color: var(--color-text-muted);
+}
+
+.emailWrap {
+  font-size: var(--text-lg);
+}
+
+.email {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+
+.link {
+  font-size: var(--text-sm);
+}

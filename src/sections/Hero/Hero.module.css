@@ -1,0 +1,21 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-6) var(--space-4);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.tagline {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+  max-width: var(--prose-max);
+}

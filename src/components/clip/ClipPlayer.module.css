@@ -1,0 +1,57 @@
+.player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-surface);
+  border: var(--border-thin) solid var(--color-border);
+  overflow: hidden;
+}
+
+.facadeButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.facadeButton:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playGlyph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  min-width: var(--size-hit-min);
+  min-height: var(--size-hit-min);
+  padding: var(--space-2);
+  background-color: var(--color-overlay-bg);
+  color: var(--color-overlay-text);
+  border: var(--border-thin) solid var(--color-border);
+  pointer-events: none;
+}
+
+.playIcon {
+  width: var(--size-play-icon);
+  height: var(--size-play-icon);
+}
+
+.frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
