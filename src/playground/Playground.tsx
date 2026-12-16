@@ -1,0 +1,264 @@
+import { useEffect, useState } from 'react';
+import { siteContent, siteLabels } from '@/content/site';
+import { sections } from '@/site/sections';
+import { Header } from '@/components/Header/Header';
+import { Footer } from '@/components/Footer/Footer';
+import { ClipPlayer } from '@/components/clip/ClipPlayer';
+import styles from './Playground.module.css';
+
+type ThemeMode = 'dark' | 'light';
+
+const COLOR_TOKENS = [
+  '--color-bg',
+  '--color-surface',
+  '--color-text',
+  '--color-text-muted',
+  '--color-accent',
+  '--color-border',
+  '--color-focus',
+] as const;
+
+const TYPE_TOKENS = [
+  '--text-xs',
+  '--text-sm',
+  '--text-base',
+  '--text-lg',
+  '--text-xl',
+  '--text-2xl',
+  '--text-3xl',
+  '--text-4xl',
+] as const;
+
+const SPACE_TOKENS = [
+  '--space-1',
+  '--space-2',
+  '--space-3',
+  '--space-4',
+  '--space-5',
+  '--space-6',
+  '--space-7',
+  '--space-8',
+  '--space-9',
+] as const;
+
+const RADII_AND_BORDER_TOKENS = [
+  '--radius-none',
+  '--radius-sm',
+  '--radius-md',
+  '--radius-lg',
+  '--border-thin',
+  '--border-medium',
+  '--shadow-none',
+] as const;
+
+const MOTION_TOKENS = [
+  '--dur-fast',
+  '--dur-base',
+  '--dur-slow',
+  '--ease-standard',
+  '--ease-in',
+  '--ease-out',
+] as const;
+
+const ALL_TOKENS = [
+  ...COLOR_TOKENS,
+  ...TYPE_TOKENS,
+  ...SPACE_TOKENS,
+  ...RADII_AND_BORDER_TOKENS,
+  ...MOTION_TOKENS,
+] as const;
+
+function applyThemeAttribute(theme: ThemeMode) {
+  if (theme === 'dark') {
+    delete document.documentElement.dataset.theme;
+  } else {
+    document.documentElement.dataset.theme = theme;
+  }
+}
+
+function readComputedTokens(names: readonly string[]): Record<string, string> {
+  const computed = getComputedStyle(document.documentElement);
+  const values: Record<string, string> = {};
+  for (const name of names) {
+    values[name] = computed.getPropertyValue(name).trim();
+  }
+  return values;
+}
+
+export function Playground() {
+  const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [tokenValues, setTokenValues] = useState<Record<string, string>>(() =>
+    readComputedTokens(ALL_TOKENS),
+  );
+
+  useEffect(() => {
+    applyThemeAttribute(theme);
+  }, [theme]);
+
+  const handleThemeChange = (nextTheme: ThemeMode) => {
+    applyThemeAttribute(nextTheme);
+    setTheme(nextTheme);
+    setTokenValues(readComputedTokens(ALL_TOKENS));
+  };
+
+  const firstClip = siteContent.clips[0];
+  const timedClip = siteContent.clips[1] ?? siteContent.clips[0];
+
+  return (
+    <div className={styles.page}>
+      <header className={styles.toolbar}>
+        <div className={styles.toolbarInner}>
+          <h1 className={styles.title}>Design System Playground</h1>
+          <div className={styles.themeGroup} role="group" aria-label="Theme switcher">
+            <button
+              type="button"
+              className={theme === 'dark' ? styles.themeButtonActive : styles.themeButton}
+              aria-pressed={theme === 'dark'}
+              onClick={() => handleThemeChange('dark')}
+            >
+              Dark (default)
+            </button>
+            <button
+              type="button"
+              className={theme === 'light' ? styles.themeButtonActive : styles.themeButton}
+              aria-pressed={theme === 'light'}
+              onClick={() => handleThemeChange('light')}
+            >
+              Light
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className={styles.main}>
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Color Tokens</h2>
+          <div className={styles.swatchGrid}>
+            {COLOR_TOKENS.map((token) => (
+              <div key={token} className={styles.swatchCard}>
+                <div
+                  className={styles.swatchColor}
+                  style={{ backgroundColor: `var(${token})` }}
+                />
+                <code className={styles.tokenName}>{token}</code>
+                <code className={styles.tokenValue}>{tokenValues[token] ?? ''}</code>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Type Scale</h2>
+          <div className={styles.typeList}>
+            {TYPE_TOKENS.map((token) => (
+              <div key={token} className={styles.typeRow}>
+                <div className={styles.tokenMeta}>
+                  <code className={styles.tokenName}>{token}</code>
+                  <code className={styles.tokenValue}>{tokenValues[token] ?? ''}</code>
+                </div>
+                <p style={{ fontSize: `var(${token})`, lineHeight: 'var(--leading-tight)' }}>
+                  The quick brown fox jumps over the lazy dog
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Spacing Scale</h2>
+          <div className={styles.spaceList}>
+            {SPACE_TOKENS.map((token) => (
+              <div key={token} className={styles.spaceRow}>
+                <code className={styles.tokenName}>{token}</code>
+                <code className={styles.tokenValue}>{tokenValues[token] ?? ''}</code>
+                <div className={styles.spaceBarWrap}>
+                  <div className={styles.spaceBar} style={{ width: `var(${token})` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Radii, Borders &amp; Motion Tokens</h2>
+          <div className={styles.tokenGrid}>
+            {[...RADII_AND_BORDER_TOKENS, ...MOTION_TOKENS].map((token) => (
+              <div key={token} className={styles.tokenBox}>
+                <code className={styles.tokenName}>{token}</code>
+                <code className={styles.tokenValue}>{tokenValues[token] ?? ''}</code>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>ClipPlayer States</h2>
+          <div className={styles.clipGrid}>
+            {firstClip && (
+              <div className={styles.clipSample}>
+                <p className={styles.sampleLabel}>YouTube thumbnail facade (default)</p>
+                <ClipPlayer
+                  title={firstClip.title}
+                  playLabel={`${siteLabels.clipPlayPrefix} ${firstClip.title}`}
+                  source={firstClip.source}
+                />
+              </div>
+            )}
+            {firstClip && (
+              <div className={styles.clipSample}>
+                <p className={styles.sampleLabel}>Custom local poster facade</p>
+                <ClipPlayer
+                  title={firstClip.title}
+                  playLabel={`${siteLabels.clipPlayPrefix} ${firstClip.title}`}
+                  source={firstClip.source}
+                  poster={siteContent.person.photo}
+                />
+              </div>
+            )}
+            {timedClip && (
+              <div className={styles.clipSample}>
+                <p className={styles.sampleLabel}>YouTube facade with start offset</p>
+                <ClipPlayer
+                  title={timedClip.title}
+                  playLabel={`${siteLabels.clipPlayPrefix} ${timedClip.title}`}
+                  source={timedClip.source}
+                />
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Isolated Sections</h2>
+          <div className={styles.sectionStack}>
+            <div className={styles.sectionFrame}>
+              <p className={styles.sampleLabel}>Header</p>
+              <Header
+                siteName={siteContent.person.name}
+                navAriaLabel={siteLabels.navAriaLabel}
+                sections={sections}
+              />
+            </div>
+
+            {sections.map(({ id, label, Component }) => (
+              <div key={id} className={styles.sectionFrame}>
+                <p className={styles.sampleLabel}>Section: {id}</p>
+                <Component
+                  id={`preview-${id}`}
+                  label={label}
+                  content={siteContent}
+                  labels={siteLabels}
+                />
+              </div>
+            ))}
+
+            <div className={styles.sectionFrame}>
+              <p className={styles.sampleLabel}>Footer</p>
+              <Footer name={siteContent.person.name} note={siteLabels.footerNote} />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
