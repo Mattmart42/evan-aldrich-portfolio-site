@@ -15,7 +15,7 @@ The human owner both hand-codes AND directs agents, so this repo must stay reada
 The agent ticks a box only when that brief's acceptance criteria all pass. Never start a phase unless the human asks.
 
 - [x] V1: skeleton (`briefs/BUILD_V1.md`)
-- [ ] V2: experience infrastructure (`briefs/BUILD_V2.md`)
+- [x] V2: experience infrastructure (`briefs/BUILD_V2.md`)
 
 ## Stack
 
@@ -34,7 +34,11 @@ src/sections/<Name>/     one folder per section: Name.tsx + Name.module.css
 src/components/          shared pieces (Header, Footer, Photo, clip/)
 src/playground/          dev-only token & section lab (rendered via playground.html)
 playground.html          dev-only style/component lab (noindex)
-public/                  static public files (favicon.svg, og-placeholder.svg, robots.txt, sitemap.xml)
+src/experience/config.ts experience feature flags (all false by default)
+src/motion/              lazy GSAP/Lenis motion helpers & hooks (README.md)
+src/layers/              fixed StageLayer canvas, scene registry, demo scene (README.md)
+src/audio/               Web Audio engine, React bindings, EnterGate, MuteToggle (README.md)
+public/                  static files (favicon.svg, og-placeholder.svg, robots.txt, sitemap.xml, audio/)
 briefs/                  one-time build briefs
 DESIGN.md                creative direction (human-owned)
 ```
