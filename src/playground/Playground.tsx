@@ -60,6 +60,22 @@ const MOTION_TOKENS = [
   '--ease-out',
 ] as const;
 
+const ALL_TOKENS = [
+  ...COLOR_TOKENS,
+  ...TYPE_TOKENS,
+  ...SPACE_TOKENS,
+  ...RADII_AND_BORDER_TOKENS,
+  ...MOTION_TOKENS,
+] as const;
+
+function applyThemeAttribute(theme: ThemeMode) {
+  if (theme === 'dark') {
+    delete document.documentElement.dataset.theme;
+  } else {
+    document.documentElement.dataset.theme = theme;
+  }
+}
+
 function readComputedTokens(names: readonly string[]): Record<string, string> {
   const computed = getComputedStyle(document.documentElement);
   const values: Record<string, string> = {};
@@ -71,24 +87,19 @@ function readComputedTokens(names: readonly string[]): Record<string, string> {
 
 export function Playground() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
-  const [tokenValues, setTokenValues] = useState<Record<string, string>>({});
+  const [tokenValues, setTokenValues] = useState<Record<string, string>>(() =>
+    readComputedTokens(ALL_TOKENS),
+  );
 
   useEffect(() => {
-    if (theme === 'dark') {
-      delete document.documentElement.dataset.theme;
-    } else {
-      document.documentElement.dataset.theme = theme;
-    }
-
-    const allTokens = [
-      ...COLOR_TOKENS,
-      ...TYPE_TOKENS,
-      ...SPACE_TOKENS,
-      ...RADII_AND_BORDER_TOKENS,
-      ...MOTION_TOKENS,
-    ];
-    setTokenValues(readComputedTokens(allTokens));
+    applyThemeAttribute(theme);
   }, [theme]);
+
+  const handleThemeChange = (nextTheme: ThemeMode) => {
+    applyThemeAttribute(nextTheme);
+    setTheme(nextTheme);
+    setTokenValues(readComputedTokens(ALL_TOKENS));
+  };
 
   const firstClip = siteContent.clips[0];
   const timedClip = siteContent.clips[1] ?? siteContent.clips[0];
@@ -103,7 +114,7 @@ export function Playground() {
               type="button"
               className={theme === 'dark' ? styles.themeButtonActive : styles.themeButton}
               aria-pressed={theme === 'dark'}
-              onClick={() => setTheme('dark')}
+              onClick={() => handleThemeChange('dark')}
             >
               Dark (default)
             </button>
@@ -111,7 +122,7 @@ export function Playground() {
               type="button"
               className={theme === 'light' ? styles.themeButtonActive : styles.themeButton}
               aria-pressed={theme === 'light'}
-              onClick={() => setTheme('light')}
+              onClick={() => handleThemeChange('light')}
             >
               Light
             </button>
