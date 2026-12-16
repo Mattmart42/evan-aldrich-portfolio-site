@@ -1,13 +1,23 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { siteContent, siteLabels } from '@/content/site';
 import { experienceConfig } from '@/experience/config';
 import { sections } from '@/site/sections';
-import { AudioProvider, audioManifest, EnterGate, MuteToggle } from '@/audio';
-import { MotionProvider } from '@/motion';
-import { StageLayer } from '@/layers';
+import { AudioProvider } from '@/audio/AudioProvider';
+import { audioManifest } from '@/audio/manifest';
+import { MotionProvider } from '@/motion/MotionProvider';
 import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
 import styles from './App.module.css';
+
+const LazyStageLayer = lazy(() =>
+  import('@/layers/StageLayer').then((mod) => ({ default: mod.StageLayer })),
+);
+const LazyEnterGate = lazy(() =>
+  import('@/audio/EnterGate').then((mod) => ({ default: mod.EnterGate })),
+);
+const LazyMuteToggle = lazy(() =>
+  import('@/audio/MuteToggle').then((mod) => ({ default: mod.MuteToggle })),
+);
 
 export function App() {
   const [gateDismissed, setGateDismissed] = useState(false);
@@ -29,7 +39,11 @@ export function App() {
         smoothScroll={experienceConfig.smoothScroll}
         pointerVars={experienceConfig.pointerVars}
       >
-        {experienceConfig.stageLayer && <StageLayer />}
+        {experienceConfig.stageLayer && (
+          <Suspense fallback={null}>
+            <LazyStageLayer />
+          </Suspense>
+        )}
 
         <div className={styles.page} inert={isGateOpen ? true : undefined}>
           <a className="skip-link" href="#main">
@@ -42,12 +56,14 @@ export function App() {
             sections={sections}
             rightSlot={
               experienceConfig.muteToggle ? (
-                <MuteToggle
-                  muteLabel={siteLabels.audio.muteLabel}
-                  unmuteLabel={siteLabels.audio.unmuteLabel}
-                  soundOnText={siteLabels.audio.soundOnText}
-                  soundOffText={siteLabels.audio.soundOffText}
-                />
+                <Suspense fallback={null}>
+                  <LazyMuteToggle
+                    muteLabel={siteLabels.audio.muteLabel}
+                    unmuteLabel={siteLabels.audio.unmuteLabel}
+                    soundOnText={siteLabels.audio.soundOnText}
+                    soundOffText={siteLabels.audio.soundOffText}
+                  />
+                </Suspense>
               ) : undefined
             }
           />
@@ -67,14 +83,18 @@ export function App() {
           <Footer name={siteContent.person.name} note={siteLabels.footerNote} />
         </div>
 
-        <EnterGate
-          open={isGateOpen}
-          title={siteLabels.audio.enterGateTitle}
-          description={siteLabels.audio.enterGateDescription}
-          enterWithSoundLabel={siteLabels.audio.enterWithSound}
-          enterSilentlyLabel={siteLabels.audio.enterSilently}
-          onDismiss={() => setGateDismissed(true)}
-        />
+        {isGateOpen && (
+          <Suspense fallback={null}>
+            <LazyEnterGate
+              open={isGateOpen}
+              title={siteLabels.audio.enterGateTitle}
+              description={siteLabels.audio.enterGateDescription}
+              enterWithSoundLabel={siteLabels.audio.enterWithSound}
+              enterSilentlyLabel={siteLabels.audio.enterSilently}
+              onDismiss={() => setGateDismissed(true)}
+            />
+          </Suspense>
+        )}
       </MotionProvider>
     </AudioProvider>
   );
