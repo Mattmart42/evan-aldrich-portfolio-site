@@ -5,8 +5,7 @@ import { sections } from '@/site/sections';
 import { AudioProvider } from '@/audio/AudioProvider';
 import { audioManifest } from '@/audio/manifest';
 import { MotionProvider } from '@/motion/MotionProvider';
-import { Header } from '@/components/Header/Header';
-import { Footer } from '@/components/Footer/Footer';
+import { DesktopWallpaper, type WallpaperVariant } from '@/components/DesktopWallpaper';
 import {
   Taskbar,
   type StartMenuItem,
@@ -14,6 +13,8 @@ import {
   type TaskbarWindowItem,
 } from '@/components/Taskbar';
 import styles from './App.module.css';
+
+const DEFAULT_WALLPAPER: WallpaperVariant = 'bliss-dither';
 
 const SECTION_ICON_MAP: Record<string, Exclude<TaskbarIconName, 'start'>> = {
   hero: 'computer',
@@ -58,8 +59,6 @@ export function App() {
     separatorBefore: index === sections.length - 1 && sections.length > 1,
   }));
 
-  const activeSection = sections.find((section) => section.id === activeWindowId) ?? sections[0];
-
   const handleSelectWindow = (id: string) => {
     setActiveWindowId(id);
   };
@@ -85,41 +84,10 @@ export function App() {
             {siteLabels.skipToContent}
           </a>
 
-          <Header
-            siteName={siteContent.person.name}
-            navAriaLabel={siteLabels.navAriaLabel}
-            sections={sections}
-            onSelectSection={handleSelectWindow}
-            rightSlot={
-              experienceConfig.muteToggle ? (
-                <Suspense fallback={null}>
-                  <LazyMuteToggle
-                    muteLabel={siteLabels.audio.muteLabel}
-                    unmuteLabel={siteLabels.audio.unmuteLabel}
-                    soundOnText={siteLabels.audio.soundOnText}
-                    soundOffText={siteLabels.audio.soundOffText}
-                  />
-                </Suspense>
-              ) : undefined
-            }
-          />
-
-          <main id="main" className={styles.main} tabIndex={-1}>
-            {activeSection && activeSection.id !== 'hero' && (
-              <h1 className="sr-only">{siteContent.person.name}</h1>
-            )}
-            {activeSection && (
-              <activeSection.Component
-                key={activeSection.id}
-                id={activeSection.id}
-                label={activeSection.label}
-                content={siteContent}
-                labels={siteLabels}
-              />
-            )}
+          <main id="main" className={styles.desktop} tabIndex={-1}>
+            <h1 className="sr-only">{siteContent.person.name}</h1>
+            <DesktopWallpaper variant={DEFAULT_WALLPAPER} />
           </main>
-
-          <Footer name={siteContent.person.name} note={siteLabels.footerNote} />
 
           <Taskbar
             startLabel={siteLabels.taskbar.startLabel}
@@ -132,6 +100,18 @@ export function App() {
             startMenuItems={startMenuItems}
             onSelectWindow={handleSelectWindow}
             onSelectStartItem={handleSelectWindow}
+            traySlot={
+              experienceConfig.muteToggle ? (
+                <Suspense fallback={null}>
+                  <LazyMuteToggle
+                    muteLabel={siteLabels.audio.muteLabel}
+                    unmuteLabel={siteLabels.audio.unmuteLabel}
+                    soundOnText={siteLabels.audio.soundOnText}
+                    soundOffText={siteLabels.audio.soundOffText}
+                  />
+                </Suspense>
+              ) : undefined
+            }
             position="static"
           />
         </div>
