@@ -29,7 +29,7 @@
   color: var(--win-text);
   font-size: var(--text-xs);
   line-height: var(--leading-tight);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .menuItem:hover,
@@ -164,7 +164,7 @@
   background-image: var(--wmp-btn-bg);
   color: var(--wmp-btn-icon);
   box-shadow: var(--wmp-btn-shadow);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .playButton:active,

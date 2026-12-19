@@ -56,7 +56,7 @@
   color: var(--win-text);
   box-shadow: var(--win-bevel-raised);
   font-size: var(--win-font-size);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .winButton:active {

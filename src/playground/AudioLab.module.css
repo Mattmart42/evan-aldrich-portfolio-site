@@ -20,7 +20,7 @@
   background-color: var(--color-bg);
   color: var(--color-text);
   font-size: var(--text-sm);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .readoutGrid {

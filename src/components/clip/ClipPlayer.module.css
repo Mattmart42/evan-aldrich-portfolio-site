@@ -15,7 +15,7 @@
   padding: 0;
   border: 0;
   background-color: var(--color-surface);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .facadeButton:focus-visible {

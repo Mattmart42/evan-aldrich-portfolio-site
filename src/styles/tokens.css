@@ -164,6 +164,8 @@
   --win-task-max-width: 11.5rem;
   --win-clock-min-width: 4.5rem;
   --win-font-size: 0.8125rem;
+  --win-cursor-default: url('/cursors/win-arrow.svg') 1 1, default;
+  --win-cursor-pointer: url('/cursors/win-pointer.svg') 7 1, pointer;
 
   /* Desktop Icon tokens */
   --win-icon-folder: #f0d850;

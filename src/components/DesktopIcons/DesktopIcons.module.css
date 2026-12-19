@@ -30,7 +30,7 @@
   font-size: var(--win-icon-label-size);
   line-height: var(--leading-tight);
   text-align: center;
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
   user-select: none;
 }
 

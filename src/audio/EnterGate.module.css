@@ -43,7 +43,7 @@
   min-height: var(--size-hit-min);
   padding: var(--space-2) var(--space-4);
   border: var(--border-thin) solid var(--color-border);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .primaryButton {

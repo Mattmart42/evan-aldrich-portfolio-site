@@ -42,7 +42,7 @@
   color: var(--win-text);
   box-shadow: var(--win-bevel-raised);
   font-weight: var(--weight-bold);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .startButton:focus-visible {
@@ -95,7 +95,7 @@
   color: var(--win-text);
   box-shadow: var(--win-bevel-raised);
   text-align: left;
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .taskButton:focus-visible {
@@ -203,7 +203,7 @@
   color: var(--win-text);
   text-decoration: none;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .menuItem:hover,

@@ -98,7 +98,7 @@
   background-color: var(--win-face);
   color: var(--win-text);
   box-shadow: var(--win-bevel-raised);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .ctrlButton:active {

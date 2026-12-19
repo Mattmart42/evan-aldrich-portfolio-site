@@ -38,7 +38,7 @@ src/experience/config.ts experience feature flags (all false by default)
 src/motion/              lazy GSAP/Lenis motion helpers & hooks (README.md)
 src/layers/              fixed StageLayer canvas, scene registry, demo scene (README.md)
 src/audio/               Web Audio engine, React bindings, EnterGate, MuteToggle (README.md)
-public/                  static files (favicon.svg, og-placeholder.svg, robots.txt, sitemap.xml, audio/)
+public/                  static files (favicon.svg, og-placeholder.svg, robots.txt, sitemap.xml, audio/, cursors/)
 briefs/                  one-time build briefs
 DESIGN.md                creative direction (human-owned)
 ```
