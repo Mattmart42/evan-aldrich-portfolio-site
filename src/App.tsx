@@ -5,7 +5,6 @@ import { sections } from '@/site/sections';
 import { AudioProvider } from '@/audio/AudioProvider';
 import { audioManifest } from '@/audio/manifest';
 import { MotionProvider } from '@/motion/MotionProvider';
-import { DesktopWallpaper, type WallpaperVariant } from '@/components/DesktopWallpaper';
 import {
   Taskbar,
   type StartMenuItem,
@@ -13,8 +12,6 @@ import {
   type TaskbarWindowItem,
 } from '@/components/Taskbar';
 import styles from './App.module.css';
-
-const DEFAULT_WALLPAPER: WallpaperVariant = 'bliss-dither';
 
 const SECTION_ICON_MAP: Record<string, Exclude<TaskbarIconName, 'start'>> = {
   hero: 'computer',
@@ -86,7 +83,6 @@ export function App() {
 
           <main id="main" className={styles.desktop} tabIndex={-1}>
             <h1 className="sr-only">{siteContent.person.name}</h1>
-            <DesktopWallpaper variant={DEFAULT_WALLPAPER} />
           </main>
 
           <Taskbar

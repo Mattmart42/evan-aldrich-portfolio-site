@@ -115,6 +115,7 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
 
   /* Classic Desktop / Taskbar tokens */
+  --win-desktop-bg: #1ca09b;
   --win-face: #c0c0c0;
   --win-highlight: #ffffff;
   --win-light: #dfdfdf;
@@ -163,48 +164,6 @@
   --win-task-max-width: 11.5rem;
   --win-clock-min-width: 4.5rem;
   --win-font-size: 0.8125rem;
-
-  /* Desktop Wallpaper tokens */
-  --wallpaper-sky-top: #1a5fd0;
-  --wallpaper-sky-mid: #4d94f6;
-  --wallpaper-sky-horizon: #c5e2ff;
-  --wallpaper-cloud-bright: #ffffff;
-  --wallpaper-cloud-shadow: #c8daf0;
-  --wallpaper-ridge: #5f86c2;
-  --wallpaper-hill-sun: #7ec82e;
-  --wallpaper-hill-mid: #4e9e1e;
-  --wallpaper-hill-deep: #2c6d12;
-  --wallpaper-hill-foreground: #1e520c;
-
-  --wallpaper-teal: #008080;
-  --wallpaper-teal-grid: rgba(255, 255, 255, 0.06);
-  --wallpaper-dither-blue: #5889d8;
-  --wallpaper-dither-white: #f4f8ff;
-
-  --wallpaper-scanline: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.09) 0px,
-    rgba(0, 0, 0, 0.09) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  --wallpaper-pixel-grid: repeating-linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.04) 0px,
-    rgba(0, 0, 0, 0.04) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  --wallpaper-teal-pattern:
-    linear-gradient(var(--wallpaper-teal-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--wallpaper-teal-grid) 1px, transparent 1px);
-  --wallpaper-teal-grid-size: 16px 16px;
-  --wallpaper-vignette: radial-gradient(
-    ellipse at center,
-    transparent 55%,
-    rgba(0, 0, 0, 0.22) 100%
-  );
-  --wallpaper-preview-height: 16rem;
 }
 
 /* Light theme hook */

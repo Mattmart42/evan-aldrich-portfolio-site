@@ -204,11 +204,3 @@
   padding: var(--space-4);
   border: var(--border-thin) solid var(--color-border);
 }
-
-.wallpaperFrame {
-  position: relative;
-  width: 100%;
-  height: var(--wallpaper-preview-height);
-  border: var(--border-thin) solid var(--color-border);
-  overflow: hidden;
-}

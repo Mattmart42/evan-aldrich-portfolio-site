@@ -8,10 +8,6 @@ import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
 import { ClipPlayer } from '@/components/clip/ClipPlayer';
 import {
-  DesktopWallpaper,
-  type WallpaperVariant,
-} from '@/components/DesktopWallpaper';
-import {
   Taskbar,
   type StartMenuItem,
   type TaskbarIconName,
@@ -21,12 +17,6 @@ import { MotionLab } from './MotionLab';
 import { StageLab } from './StageLab';
 import { AudioLab } from './AudioLab';
 import styles from './Playground.module.css';
-
-const WALLPAPER_VARIANTS: WallpaperVariant[] = [
-  'bliss-dither',
-  'teal-classic',
-  'dither-clouds',
-];
 
 const SECTION_ICON_MAP: Record<string, Exclude<TaskbarIconName, 'start'>> = {
   hero: 'computer',
@@ -119,8 +109,6 @@ export function Playground() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [gateOpen, setGateOpen] = useState(false);
   const [activeTaskbarId, setActiveTaskbarId] = useState<string>(sections[0]?.id ?? 'hero');
-  const [wallpaperVariant, setWallpaperVariant] = useState<WallpaperVariant>('bliss-dither');
-  const [showScanlines, setShowScanlines] = useState(true);
   const [tokenValues, setTokenValues] = useState<Record<string, string>>(() =>
     readComputedTokens(ALL_TOKENS),
   );
@@ -293,38 +281,6 @@ export function Playground() {
         <section className={styles.panel}>
           <h2 className={styles.panelHeading}>Audio Lab</h2>
           <AudioLab onOpenEnterGate={() => setGateOpen(true)} />
-        </section>
-
-        <section className={styles.panel}>
-          <h2 className={styles.panelHeading}>Desktop Wallpaper</h2>
-          <div className={styles.sectionFrame}>
-            <div className={styles.themeGroup} role="group" aria-label="Wallpaper variant">
-              {WALLPAPER_VARIANTS.map((variant) => (
-                <button
-                  key={variant}
-                  type="button"
-                  className={
-                    wallpaperVariant === variant ? styles.themeButtonActive : styles.themeButton
-                  }
-                  aria-pressed={wallpaperVariant === variant}
-                  onClick={() => setWallpaperVariant(variant)}
-                >
-                  {variant}
-                </button>
-              ))}
-              <button
-                type="button"
-                className={showScanlines ? styles.themeButtonActive : styles.themeButton}
-                aria-pressed={showScanlines}
-                onClick={() => setShowScanlines((prev) => !prev)}
-              >
-                Scanlines: {showScanlines ? 'On' : 'Off'}
-              </button>
-            </div>
-            <div className={styles.wallpaperFrame}>
-              <DesktopWallpaper variant={wallpaperVariant} showScanlines={showScanlines} />
-            </div>
-          </div>
         </section>
 
         <section className={styles.panel}>
