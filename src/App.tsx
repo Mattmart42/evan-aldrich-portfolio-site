@@ -1,10 +1,11 @@
 import { lazy, Suspense, useState } from 'react';
-import { siteContent, siteLabels } from '@/content/site';
+import { desktopShortcuts, siteContent, siteLabels } from '@/content/site';
 import { experienceConfig } from '@/experience/config';
 import { sections } from '@/site/sections';
 import { AudioProvider } from '@/audio/AudioProvider';
 import { audioManifest } from '@/audio/manifest';
 import { MotionProvider } from '@/motion/MotionProvider';
+import { DesktopIcons } from '@/components/DesktopIcons';
 import {
   Taskbar,
   type StartMenuItem,
@@ -34,6 +35,7 @@ const LazyMuteToggle = lazy(() =>
 export function App() {
   const [gateDismissed, setGateDismissed] = useState(false);
   const [activeWindowId, setActiveWindowId] = useState<string>(sections[0]?.id ?? 'hero');
+  const [selectedIconId, setSelectedIconId] = useState<string | null>(null);
 
   const isGateOpen = experienceConfig.enterGate && !gateDismissed;
   const hasAudioUi =
@@ -81,8 +83,19 @@ export function App() {
             {siteLabels.skipToContent}
           </a>
 
-          <main id="main" className={styles.desktop} tabIndex={-1}>
+          <main
+            id="main"
+            className={styles.desktop}
+            tabIndex={-1}
+            onClick={() => setSelectedIconId(null)}
+          >
             <h1 className="sr-only">{siteContent.person.name}</h1>
+            <DesktopIcons
+              items={desktopShortcuts}
+              ariaLabel={siteLabels.desktop.iconsLabel}
+              selectedId={selectedIconId}
+              onSelect={setSelectedIconId}
+            />
           </main>
 
           <Taskbar

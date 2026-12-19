@@ -86,6 +86,25 @@ export type SiteLabels = {
     openWindowsLabel: string;
     clockLabel: string;
   };
+  desktop: {
+    iconsLabel: string;
+  };
+};
+
+export type DesktopIconKind =
+  | 'computer'
+  | 'disc'
+  | 'folder'
+  | 'notepad'
+  | 'trophy'
+  | 'paint'
+  | 'mail'
+  | 'recycle';
+
+export type DesktopShortcut = {
+  id: string;
+  label: string;
+  icon: DesktopIconKind;
 };
 
 export const siteLabels: SiteLabels = {
@@ -123,7 +142,21 @@ export const siteLabels: SiteLabels = {
     openWindowsLabel: 'Open windows',
     clockLabel: 'Current time',
   },
+  desktop: {
+    iconsLabel: 'Desktop icons',
+  },
 };
+
+export const desktopShortcuts: DesktopShortcut[] = [
+  { id: 'my-computer', label: 'My Computer', icon: 'computer' },
+  { id: 'reel', label: 'Reel', icon: 'disc' },
+  { id: 'projects', label: 'Projects', icon: 'folder' },
+  { id: 'bio', label: 'Bio.txt', icon: 'notepad' },
+  { id: 'awards', label: 'Awards', icon: 'trophy' },
+  { id: 'paint', label: 'Paint', icon: 'paint' },
+  { id: 'contact', label: 'Contact', icon: 'mail' },
+  { id: 'recycle-bin', label: 'Recycle Bin', icon: 'recycle' },
+];
 
 export const siteContent: SiteContent = {
   person: {

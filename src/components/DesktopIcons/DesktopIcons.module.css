@@ -1,0 +1,65 @@
+.grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, var(--win-desktop-cell-h));
+  grid-auto-columns: var(--win-desktop-cell-w);
+  gap: var(--win-desktop-gap);
+  height: 100%;
+  padding: var(--win-desktop-pad);
+  align-content: start;
+  justify-content: start;
+}
+
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--win-icon-label-pad-y);
+  border: 0;
+  background: transparent;
+  color: var(--win-icon-label-text);
+  font-family: var(--font-body);
+  font-size: var(--win-icon-label-size);
+  line-height: var(--leading-tight);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.item:focus-visible {
+  outline: var(--border-thin) dotted var(--win-highlight);
+  outline-offset: 0;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--win-desktop-icon-size);
+  height: var(--win-desktop-icon-size);
+}
+
+.label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 100%;
+  padding: var(--win-icon-label-pad-y) var(--win-icon-label-pad-x);
+  color: var(--win-icon-label-text);
+  text-shadow: var(--win-icon-label-shadow);
+  overflow-wrap: break-word;
+}
+
+.selected .label {
+  background-color: var(--win-accent);
+  color: var(--win-accent-text);
+  outline: var(--border-thin) dotted var(--win-highlight);
+  text-shadow: none;
+}

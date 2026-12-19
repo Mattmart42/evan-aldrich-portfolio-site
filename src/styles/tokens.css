@@ -164,6 +164,25 @@
   --win-task-max-width: 11.5rem;
   --win-clock-min-width: 4.5rem;
   --win-font-size: 0.8125rem;
+
+  /* Desktop Icon tokens */
+  --win-icon-folder: #f0d850;
+  --win-icon-folder-shade: #b89820;
+  --win-icon-cyan: #00d8d8;
+  --win-icon-magenta: #d840b8;
+  --win-icon-paper: #ffffff;
+  --win-icon-label-text: #ffffff;
+  --win-icon-label-shadow: 1px 1px 0 var(--win-dark-shadow);
+
+  --win-desktop-pad: 1rem;
+  --win-desktop-gap: 0.5rem;
+  --win-desktop-cell-w: 5.5rem;
+  --win-desktop-cell-h: 5.25rem;
+  --win-desktop-icon-size: 2.5rem;
+  --win-icon-label-pad-x: 0.25rem;
+  --win-icon-label-pad-y: 0.125rem;
+  --win-icon-label-size: 0.75rem;
+  --win-icon-preview-height: 18rem;
 }
 
 /* Light theme hook */

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { siteContent, siteLabels } from '@/content/site';
+import { desktopShortcuts, siteContent, siteLabels } from '@/content/site';
 import { sections } from '@/site/sections';
 import { AudioProvider, EnterGate } from '@/audio';
 import { MotionProvider } from '@/motion';
@@ -7,6 +7,7 @@ import { StageLayer } from '@/layers';
 import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
 import { ClipPlayer } from '@/components/clip/ClipPlayer';
+import { DesktopIcons } from '@/components/DesktopIcons';
 import {
   Taskbar,
   type StartMenuItem,
@@ -109,6 +110,7 @@ export function Playground() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [gateOpen, setGateOpen] = useState(false);
   const [activeTaskbarId, setActiveTaskbarId] = useState<string>(sections[0]?.id ?? 'hero');
+  const [selectedIconId, setSelectedIconId] = useState<string | null>(null);
   const [tokenValues, setTokenValues] = useState<Record<string, string>>(() =>
     readComputedTokens(ALL_TOKENS),
   );
@@ -281,6 +283,26 @@ export function Playground() {
         <section className={styles.panel}>
           <h2 className={styles.panelHeading}>Audio Lab</h2>
           <AudioLab onOpenEnterGate={() => setGateOpen(true)} />
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Desktop Icons</h2>
+          <div className={styles.sectionFrame}>
+            <p className={styles.sampleLabel}>
+              Retro desktop shortcuts — selected: {selectedIconId ?? 'none'}
+            </p>
+            <div
+              className={styles.desktopPreview}
+              onClick={() => setSelectedIconId(null)}
+            >
+              <DesktopIcons
+                items={desktopShortcuts}
+                ariaLabel={siteLabels.desktop.iconsLabel}
+                selectedId={selectedIconId}
+                onSelect={setSelectedIconId}
+              />
+            </div>
+          </div>
         </section>
 
         <section className={styles.panel}>

@@ -204,3 +204,12 @@
   padding: var(--space-4);
   border: var(--border-thin) solid var(--color-border);
 }
+
+.desktopPreview {
+  position: relative;
+  width: 100%;
+  height: var(--win-icon-preview-height);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--win-desktop-bg);
+  overflow: hidden;
+}
