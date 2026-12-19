@@ -127,6 +127,18 @@
   box-shadow: var(--win-bevel-sunken);
 }
 
+.bodyFlush {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--win-window-pad);
+  padding: 0;
+  background-color: var(--wmp-screen-bg);
+  box-shadow: var(--win-bevel-sunken);
+}
+
 .statusBar {
   display: flex;
   align-items: center;

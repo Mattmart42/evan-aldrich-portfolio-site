@@ -10,6 +10,7 @@ import { AudioProvider } from '@/audio/AudioProvider';
 import { audioManifest } from '@/audio/manifest';
 import { MotionProvider } from '@/motion/MotionProvider';
 import { DesktopIconArt, DesktopIcons } from '@/components/DesktopIcons';
+import { MediaPlayer } from '@/components/MediaPlayer';
 import { Window, type WindowRect } from '@/components/Window';
 import {
   Taskbar,
@@ -25,6 +26,8 @@ const WINDOW_DESKTOP_INITIAL_X = 132;
 const WINDOW_DESKTOP_INITIAL_Y = 36;
 const WINDOW_DEFAULT_WIDTH = 416;
 const WINDOW_DEFAULT_HEIGHT = 260;
+const WMP_DEFAULT_WIDTH = 400;
+const WMP_DEFAULT_HEIGHT = 380;
 const WINDOW_MIN_WIDTH = 260;
 const WINDOW_MIN_HEIGHT = 180;
 const WINDOW_EDGE_GUTTER = 16;
@@ -120,12 +123,17 @@ export function App() {
       const baseY = isNarrow ? WINDOW_INITIAL_Y : WINDOW_DESKTOP_INITIAL_Y;
       const step = isNarrow ? WINDOW_CASCADE_STEP / 2 : WINDOW_CASCADE_STEP;
 
+      const isMediaPlayer = shortcut.id === 'reel';
+      const preferredWidth = isMediaPlayer ? WMP_DEFAULT_WIDTH : WINDOW_DEFAULT_WIDTH;
+      const preferredHeight = isMediaPlayer ? WMP_DEFAULT_HEIGHT : WINDOW_DEFAULT_HEIGHT;
+      const title = isMediaPlayer ? siteLabels.mediaPlayer.windowTitle : shortcut.label;
+
       const width = Math.min(
-        WINDOW_DEFAULT_WIDTH,
+        preferredWidth,
         Math.max(WINDOW_MIN_WIDTH, desktopWidth - WINDOW_EDGE_GUTTER),
       );
       const height = Math.min(
-        WINDOW_DEFAULT_HEIGHT,
+        preferredHeight,
         Math.max(WINDOW_MIN_HEIGHT, desktopHeight - WINDOW_EDGE_GUTTER * 2),
       );
       const maxX = Math.max(0, desktopWidth - width);
@@ -137,7 +145,7 @@ export function App() {
         ...prev,
         {
           id: shortcut.id,
-          title: shortcut.label,
+          title,
           icon: shortcut.icon,
           minimized: false,
           maximized: false,
@@ -255,46 +263,55 @@ export function App() {
 
             {openWindows
               .filter((win) => !win.minimized)
-              .map((win) => (
-                <Window
-                  key={win.id}
-                  id={win.id}
-                  title={win.title}
-                  icon={win.icon}
-                  active={win.id === activeWindowId}
-                  maximized={win.maximized}
-                  position={{ x: win.x, y: win.y }}
-                  size={{ width: win.width, height: win.height }}
-                  minSize={{ width: WINDOW_MIN_WIDTH, height: WINDOW_MIN_HEIGHT }}
-                  zIndex={win.zIndex}
-                  statusText={siteLabels.window.statusReady}
-                  labels={siteLabels.window}
-                  boundsRef={desktopRef}
-                  onFocus={() => handleFocusWindow(win.id)}
-                  onMove={(pos) => handleMoveWindow(win.id, pos)}
-                  onResize={(rect) => handleResizeWindow(win.id, rect)}
-                  onMinimize={() => handleMinimizeWindow(win.id)}
-                  onToggleMaximize={() => handleToggleMaximizeWindow(win.id)}
-                  onClose={() => handleCloseWindow(win.id)}
-                >
-                  <div className={styles.windowContent}>
-                    <div className={styles.windowHeader}>
-                      <DesktopIconArt name={win.icon} className={styles.windowIcon} />
-                      <p className={styles.windowHeading}>{win.title}</p>
-                    </div>
-                    <p className={styles.windowCopy}>{siteLabels.window.placeholderBody}</p>
-                    <div className={styles.windowActions}>
-                      <button
-                        type="button"
-                        className={styles.winButton}
-                        onClick={() => handleCloseWindow(win.id)}
-                      >
-                        {siteLabels.window.okLabel}
-                      </button>
-                    </div>
-                  </div>
-                </Window>
-              ))}
+              .map((win) => {
+                const isMediaPlayer = win.id === 'reel';
+
+                return (
+                  <Window
+                    key={win.id}
+                    id={win.id}
+                    title={win.title}
+                    icon={win.icon}
+                    active={win.id === activeWindowId}
+                    maximized={win.maximized}
+                    position={{ x: win.x, y: win.y }}
+                    size={{ width: win.width, height: win.height }}
+                    minSize={{ width: WINDOW_MIN_WIDTH, height: WINDOW_MIN_HEIGHT }}
+                    zIndex={win.zIndex}
+                    statusText={isMediaPlayer ? undefined : siteLabels.window.statusReady}
+                    flushBody={isMediaPlayer}
+                    labels={siteLabels.window}
+                    boundsRef={desktopRef}
+                    onFocus={() => handleFocusWindow(win.id)}
+                    onMove={(pos) => handleMoveWindow(win.id, pos)}
+                    onResize={(rect) => handleResizeWindow(win.id, rect)}
+                    onMinimize={() => handleMinimizeWindow(win.id)}
+                    onToggleMaximize={() => handleToggleMaximizeWindow(win.id)}
+                    onClose={() => handleCloseWindow(win.id)}
+                  >
+                    {isMediaPlayer ? (
+                      <MediaPlayer labels={siteLabels.mediaPlayer} />
+                    ) : (
+                      <div className={styles.windowContent}>
+                        <div className={styles.windowHeader}>
+                          <DesktopIconArt name={win.icon} className={styles.windowIcon} />
+                          <p className={styles.windowHeading}>{win.title}</p>
+                        </div>
+                        <p className={styles.windowCopy}>{siteLabels.window.placeholderBody}</p>
+                        <div className={styles.windowActions}>
+                          <button
+                            type="button"
+                            className={styles.winButton}
+                            onClick={() => handleCloseWindow(win.id)}
+                          >
+                            {siteLabels.window.okLabel}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </Window>
+                );
+              })}
           </main>
 
           <Taskbar

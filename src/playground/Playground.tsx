@@ -8,6 +8,7 @@ import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
 import { ClipPlayer } from '@/components/clip/ClipPlayer';
 import { DesktopIcons } from '@/components/DesktopIcons';
+import { MediaPlayer } from '@/components/MediaPlayer';
 import { Window } from '@/components/Window';
 import {
   Taskbar,
@@ -319,6 +320,23 @@ export function Playground() {
               labels={siteLabels.window}
             >
               <p>{siteLabels.window.placeholderBody}</p>
+            </Window>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Windows Media Player</h2>
+          <div className={styles.wmpPreview}>
+            <Window
+              id="preview-wmp"
+              title={siteLabels.mediaPlayer.windowTitle}
+              icon="disc"
+              active={true}
+              mode="static"
+              flushBody={true}
+              labels={siteLabels.window}
+            >
+              <MediaPlayer labels={siteLabels.mediaPlayer} />
             </Window>
           </div>
         </section>

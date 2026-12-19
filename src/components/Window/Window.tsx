@@ -54,6 +54,7 @@ export type WindowProps = {
   minSize?: { width: number; height: number };
   zIndex?: number;
   statusText?: string;
+  flushBody?: boolean;
   labels: WindowLabels;
   boundsRef?: RefObject<HTMLElement | null>;
   mode?: 'floating' | 'static';
@@ -100,6 +101,7 @@ export function Window({
   minSize,
   zIndex,
   statusText,
+  flushBody = false,
   labels,
   boundsRef,
   mode = 'floating',
@@ -401,7 +403,7 @@ export function Window({
         </div>
       </div>
 
-      <div className={styles.body}>{children}</div>
+      <div className={flushBody ? styles.bodyFlush : styles.body}>{children}</div>
 
       {statusText && (
         <div className={styles.statusBar}>

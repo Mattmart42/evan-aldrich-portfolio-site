@@ -98,6 +98,19 @@ export type SiteLabels = {
     placeholderBody: string;
     statusReady: string;
   };
+  mediaPlayer: {
+    windowTitle: string;
+    menuItems: string[];
+    statusReady: string;
+    controlsLabel: string;
+    playLabel: string;
+    stopLabel: string;
+    previousLabel: string;
+    nextLabel: string;
+    muteLabel: string;
+    seekLabel: string;
+    volumeLabel: string;
+  };
 };
 
 export type DesktopIconKind =
@@ -162,6 +175,19 @@ export const siteLabels: SiteLabels = {
     okLabel: 'OK',
     placeholderBody: 'This window is ready for portfolio content.',
     statusReady: 'Ready',
+  },
+  mediaPlayer: {
+    windowTitle: 'Windows Media Player',
+    menuItems: ['File', 'View', 'Play', 'Tools', 'Help'],
+    statusReady: 'Ready',
+    controlsLabel: 'Media playback controls',
+    playLabel: 'Play',
+    stopLabel: 'Stop',
+    previousLabel: 'Previous',
+    nextLabel: 'Next',
+    muteLabel: 'Mute',
+    seekLabel: 'Seek bar',
+    volumeLabel: 'Volume',
   },
 };
 

@@ -1,0 +1,244 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background-color: var(--wmp-screen-bg);
+  font-family: var(--font-body);
+  font-size: var(--win-font-size);
+  user-select: none;
+}
+
+.menuBar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: var(--wmp-menu-height);
+  padding-inline: var(--space-1);
+  background-color: var(--wmp-menu-bg);
+  border-bottom: var(--border-thin) solid var(--wmp-menu-border);
+  color: var(--win-text);
+  overflow: hidden;
+}
+
+.menuItem {
+  padding: var(--win-icon-label-pad-y) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--win-text);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+}
+
+.menuItem:hover,
+.menuItem:focus-visible {
+  background-color: var(--win-accent);
+  color: var(--win-accent-text);
+  outline: none;
+}
+
+.menuInitial {
+  text-decoration: underline;
+}
+
+.trimBar {
+  display: flex;
+  flex-shrink: 0;
+  height: var(--wmp-trim-height);
+  border-bottom: var(--border-thin) solid var(--wmp-btn-border);
+}
+
+.trimLeft {
+  flex: 1;
+  background-image: var(--wmp-trim-bar);
+  border-right: var(--border-thin) solid var(--wmp-btn-border);
+}
+
+.trimRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  background-image: var(--wmp-trim-blue);
+  color: var(--wmp-btn-icon);
+}
+
+.trimIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  flex: 1;
+  min-height: 0;
+  background-color: var(--wmp-screen-bg);
+}
+
+.statusStrip {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--wmp-status-height);
+  padding-inline: var(--space-4);
+  background-color: var(--wmp-screen-bg);
+  border-top: var(--border-thin) solid var(--wmp-status-line);
+  border-bottom: var(--border-thin) solid var(--wmp-deck-border-bottom);
+}
+
+.statusText {
+  font-size: var(--text-xs);
+  color: var(--wmp-status-text);
+  line-height: var(--leading-tight);
+}
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  padding: var(--wmp-deck-pad-y) var(--wmp-deck-pad-x);
+  background-image: var(--wmp-deck-bg);
+  border-top: var(--border-thin) solid var(--wmp-deck-border-top);
+  border-bottom: var(--border-thin) solid var(--wmp-deck-border-bottom);
+}
+
+.seekRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.seekArrow {
+  flex-shrink: 0;
+  width: var(--wmp-glyph-sm);
+  height: var(--wmp-glyph-sm);
+  color: var(--wmp-deck-border-bottom);
+}
+
+.seekTrack {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: var(--wmp-track-height);
+  background-image: var(--wmp-track-bg);
+  border: var(--border-thin) solid var(--wmp-track-border);
+  border-radius: var(--wmp-radius-pill);
+}
+
+.seekThumb {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--wmp-thumb-w);
+  height: var(--wmp-thumb-h);
+  transform: translateY(-50%);
+  background-image: var(--wmp-thumb-bg);
+  border: var(--border-thin) solid var(--wmp-btn-border);
+  border-radius: var(--wmp-radius-xs);
+}
+
+.transportRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.transportGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.playButton,
+.stopButton,
+.pillButton {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: var(--border-thin) solid var(--wmp-btn-border);
+  background-image: var(--wmp-btn-bg);
+  color: var(--wmp-btn-icon);
+  box-shadow: var(--wmp-btn-shadow);
+  cursor: pointer;
+}
+
+.playButton:active,
+.stopButton:active,
+.pillButton:active {
+  background-image: var(--wmp-btn-bg-active);
+}
+
+.playButton:focus-visible,
+.stopButton:focus-visible,
+.pillButton:focus-visible {
+  outline: var(--border-thin) dotted var(--win-highlight);
+  outline-offset: var(--win-press-offset);
+}
+
+.playButton {
+  width: var(--wmp-play-size);
+  height: var(--wmp-play-size);
+  border-radius: var(--wmp-radius-round);
+}
+
+.stopButton {
+  width: var(--wmp-stop-size);
+  height: var(--wmp-stop-size);
+  border-radius: var(--wmp-radius-round);
+}
+
+.pillButton {
+  width: var(--wmp-pill-w);
+  height: var(--wmp-pill-h);
+  border-radius: var(--wmp-radius-pill);
+}
+
+.volumeGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.volumeTrack {
+  position: relative;
+  width: var(--wmp-vol-width);
+  height: var(--wmp-vol-height);
+  flex-shrink: 1;
+  min-width: var(--space-5);
+}
+
+.volumeWedge {
+  width: 100%;
+  height: 100%;
+  background-image: var(--wmp-vol-wedge);
+  clip-path: var(--wmp-vol-wedge-clip);
+}
+
+.volumeThumb {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: var(--wmp-thumb-w);
+  height: var(--wmp-thumb-h);
+  transform: translateY(-50%);
+  background-image: var(--wmp-thumb-bg);
+  border: var(--border-thin) solid var(--wmp-btn-border);
+  border-radius: var(--wmp-radius-xs);
+}
+
+.glyphSm {
+  width: var(--wmp-glyph-sm);
+  height: var(--wmp-glyph-sm);
+}
+
+.glyphMd {
+  width: var(--wmp-glyph-md);
+  height: var(--wmp-glyph-md);
+}
