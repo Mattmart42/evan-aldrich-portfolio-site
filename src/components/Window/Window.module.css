@@ -16,7 +16,8 @@
   left: 0;
   width: min(var(--win-window-width), calc(100% - var(--space-4)));
   min-height: var(--win-window-min-height);
-  max-height: min(var(--win-window-max-height), calc(100% - var(--space-4)));
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .maximized {
@@ -127,6 +128,10 @@
 }
 
 .statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
   margin-top: var(--win-window-pad);
   padding: var(--win-window-pad) var(--win-button-pad-x);
   background-color: var(--win-face);
@@ -140,4 +145,89 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.resizeGrip {
+  width: var(--win-resize-grip-size);
+  height: var(--win-resize-grip-size);
+  flex-shrink: 0;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.resizeN,
+.resizeS,
+.resizeE,
+.resizeW,
+.resizeNE,
+.resizeNW,
+.resizeSE,
+.resizeSW {
+  position: absolute;
+  z-index: var(--z-raised);
+  touch-action: none;
+}
+
+.resizeN {
+  top: 0;
+  left: var(--win-resize-corner);
+  right: var(--win-resize-corner);
+  height: var(--win-resize-edge);
+  cursor: ns-resize;
+}
+
+.resizeS {
+  bottom: 0;
+  left: var(--win-resize-corner);
+  right: var(--win-resize-corner);
+  height: var(--win-resize-edge);
+  cursor: ns-resize;
+}
+
+.resizeE {
+  top: var(--win-resize-corner);
+  bottom: var(--win-resize-corner);
+  right: 0;
+  width: var(--win-resize-edge);
+  cursor: ew-resize;
+}
+
+.resizeW {
+  top: var(--win-resize-corner);
+  bottom: var(--win-resize-corner);
+  left: 0;
+  width: var(--win-resize-edge);
+  cursor: ew-resize;
+}
+
+.resizeNE {
+  top: 0;
+  right: 0;
+  width: var(--win-resize-corner);
+  height: var(--win-resize-corner);
+  cursor: nesw-resize;
+}
+
+.resizeNW {
+  top: 0;
+  left: 0;
+  width: var(--win-resize-corner);
+  height: var(--win-resize-corner);
+  cursor: nwse-resize;
+}
+
+.resizeSE {
+  bottom: 0;
+  right: 0;
+  width: var(--win-resize-corner);
+  height: var(--win-resize-corner);
+  cursor: nwse-resize;
+}
+
+.resizeSW {
+  bottom: 0;
+  left: 0;
+  width: var(--win-resize-corner);
+  height: var(--win-resize-corner);
+  cursor: nesw-resize;
 }
