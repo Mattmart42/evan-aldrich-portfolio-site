@@ -289,6 +289,32 @@ export function Playground() {
         </section>
 
         <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Cursors</h2>
+          <div className={styles.cursorGrid}>
+            <div className={styles.cursorPadDefault}>
+              <img
+                className={styles.cursorPreviewImg}
+                src="/cursors/win-arrow.png"
+                alt="Retro arrow cursor preview"
+                width={24}
+                height={24}
+              />
+              <code className={styles.cursorPadLabel}>Hover to test arrow (--win-cursor-default)</code>
+            </div>
+            <div className={styles.cursorPadPointer}>
+              <img
+                className={styles.cursorPreviewImg}
+                src="/cursors/win-pointer.png"
+                alt="Retro pointing hand cursor preview"
+                width={24}
+                height={24}
+              />
+              <code className={styles.cursorPadLabel}>Hover to test pointer (--win-cursor-pointer)</code>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
           <h2 className={styles.panelHeading}>Desktop Icons</h2>
           <div className={styles.sectionFrame}>
             <p className={styles.sampleLabel}>
