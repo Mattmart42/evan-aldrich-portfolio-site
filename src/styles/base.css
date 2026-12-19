@@ -67,6 +67,7 @@ a:hover {
   outline-offset: var(--focus-offset);
 }
 
+.sr-only,
 .skip-link {
   position: absolute;
   width: var(--border-thin);

@@ -23,6 +23,8 @@
 .static {
   position: relative;
   width: 100%;
+  flex-shrink: 0;
+  z-index: var(--z-nav);
 }
 
 .startArea {

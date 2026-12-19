@@ -13,7 +13,6 @@ import {
   type TaskbarIconName,
   type TaskbarWindowItem,
 } from '@/components/Taskbar';
-import { prefersReducedMotion } from '@/motion/tokens';
 import styles from './App.module.css';
 
 const SECTION_ICON_MAP: Record<string, Exclude<TaskbarIconName, 'start'>> = {
@@ -56,19 +55,13 @@ export function App() {
     id: section.id,
     label: section.label,
     icon: SECTION_ICON_MAP[section.id] ?? 'folder',
-    href: `#${section.id}`,
     separatorBefore: index === sections.length - 1 && sections.length > 1,
   }));
 
+  const activeSection = sections.find((section) => section.id === activeWindowId) ?? sections[0];
+
   const handleSelectWindow = (id: string) => {
     setActiveWindowId(id);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
   };
 
   return (
@@ -96,6 +89,7 @@ export function App() {
             siteName={siteContent.person.name}
             navAriaLabel={siteLabels.navAriaLabel}
             sections={sections}
+            onSelectSection={handleSelectWindow}
             rightSlot={
               experienceConfig.muteToggle ? (
                 <Suspense fallback={null}>
@@ -111,15 +105,18 @@ export function App() {
           />
 
           <main id="main" className={styles.main} tabIndex={-1}>
-            {sections.map(({ id, label, Component }) => (
-              <Component
-                key={id}
-                id={id}
-                label={label}
+            {activeSection && activeSection.id !== 'hero' && (
+              <h1 className="sr-only">{siteContent.person.name}</h1>
+            )}
+            {activeSection && (
+              <activeSection.Component
+                key={activeSection.id}
+                id={activeSection.id}
+                label={activeSection.label}
                 content={siteContent}
                 labels={siteLabels}
               />
-            ))}
+            )}
           </main>
 
           <Footer name={siteContent.person.name} note={siteLabels.footerNote} />
@@ -135,7 +132,7 @@ export function App() {
             startMenuItems={startMenuItems}
             onSelectWindow={handleSelectWindow}
             onSelectStartItem={handleSelectWindow}
-            position="fixed"
+            position="static"
           />
         </div>
 
