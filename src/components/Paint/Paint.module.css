@@ -1,0 +1,343 @@
+.paint {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background-color: var(--win-face);
+  color: var(--win-text);
+  font-family: var(--font-body);
+  font-size: var(--win-font-size);
+  user-select: none;
+}
+
+.menuBar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: var(--paint-menu-height);
+  padding-inline: var(--space-1);
+  background-color: var(--win-face);
+  border-bottom: var(--border-thin) solid var(--win-shadow);
+  box-shadow: inset 0 calc(var(--border-thin) * -1) 0 var(--win-highlight);
+  overflow: hidden;
+}
+
+.menuItem {
+  padding: var(--win-icon-label-pad-y) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--win-text);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  cursor: var(--win-cursor-pointer);
+}
+
+.menuItem:hover,
+.menuItem:focus-visible {
+  background-color: var(--win-accent);
+  color: var(--win-accent-text);
+  outline: none;
+}
+
+.menuInitial {
+  text-decoration: underline;
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: var(--win-press-offset);
+  gap: var(--win-press-offset);
+}
+
+.toolbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: var(--paint-toolbox-w);
+  flex-shrink: 0;
+  padding: var(--win-window-pad);
+  background-color: var(--win-face);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.toolbox::-webkit-scrollbar {
+  display: none;
+}
+
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(2, var(--paint-tool-btn));
+  gap: var(--win-press-offset);
+}
+
+.toolButton,
+.toolButtonActive {
+  display: inline-grid;
+  place-items: center;
+  width: var(--paint-tool-btn);
+  height: var(--paint-tool-btn);
+  padding: 0;
+  border: 0;
+  background-color: var(--win-face);
+  box-shadow: var(--win-bevel-raised);
+  cursor: var(--win-cursor-pointer);
+}
+
+.toolButton:active,
+.toolButtonActive {
+  background: var(--win-dither-bg);
+  box-shadow: var(--win-bevel-sunken);
+}
+
+.toolButton:focus-visible,
+.toolButtonActive:focus-visible {
+  outline: var(--border-thin) dotted var(--win-focus);
+  outline-offset: calc(var(--win-divider-width) * -1);
+}
+
+.toolIcon {
+  width: var(--paint-tool-icon);
+  height: var(--paint-tool-icon);
+}
+
+.toolOptions {
+  width: 100%;
+  min-height: var(--paint-tool-opts-h);
+  flex: 1;
+  max-height: var(--paint-tool-opts-h);
+  background-color: var(--win-face);
+  box-shadow: var(--win-bevel-tray);
+}
+
+.canvasFrame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  box-shadow: var(--win-bevel-sunken);
+  padding: var(--win-divider-width);
+}
+
+.viewportRow {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.pasteboard {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-1);
+  background-color: var(--paint-pasteboard);
+  overflow: hidden;
+  display: flex;
+}
+
+.canvasSheet {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--paint-canvas-bg);
+}
+
+.handleRight,
+.handleBottom,
+.handleCorner {
+  position: absolute;
+  width: var(--paint-handle-size);
+  height: var(--paint-handle-size);
+  background-color: var(--paint-handle-blue);
+}
+
+.handleRight {
+  top: 50%;
+  right: calc(var(--paint-handle-size) * -1);
+  transform: translateY(-50%);
+}
+
+.handleBottom {
+  bottom: calc(var(--paint-handle-size) * -1);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.handleCorner {
+  right: calc(var(--paint-handle-size) * -1);
+  bottom: calc(var(--paint-handle-size) * -1);
+}
+
+.vScrollbar {
+  display: flex;
+  flex-direction: column;
+  width: var(--paint-scrollbar-size);
+  flex-shrink: 0;
+}
+
+.hScrollbarRow {
+  display: flex;
+  flex-shrink: 0;
+  height: var(--paint-scrollbar-size);
+}
+
+.hScrollbar {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.scrollArrow {
+  display: inline-grid;
+  place-items: center;
+  width: var(--paint-scrollbar-size);
+  height: var(--paint-scrollbar-size);
+  flex-shrink: 0;
+  background-color: var(--win-face);
+  box-shadow: var(--win-bevel-raised);
+  color: var(--win-text);
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+
+.scrollTrackV,
+.scrollTrackH {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--win-dither-bg);
+}
+
+.scrollThumbV {
+  width: 100%;
+  height: 42%;
+  background-color: var(--win-face);
+  box-shadow: var(--win-bevel-raised);
+}
+
+.scrollThumbH {
+  width: 45%;
+  height: 100%;
+  background-color: var(--win-face);
+  box-shadow: var(--win-bevel-raised);
+}
+
+.scrollCorner {
+  width: var(--paint-scrollbar-size);
+  height: var(--paint-scrollbar-size);
+  flex-shrink: 0;
+  background-color: var(--win-face);
+}
+
+.paletteBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  min-height: var(--paint-palette-bar-h);
+  padding: var(--space-1) var(--win-window-pad);
+  background-color: var(--win-face);
+  border-top: var(--border-thin) solid var(--win-shadow);
+  box-shadow: inset 0 var(--border-thin) 0 var(--win-highlight);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.paletteBar::-webkit-scrollbar {
+  display: none;
+}
+
+.activeColorsWell {
+  position: relative;
+  width: var(--paint-active-well);
+  height: var(--paint-active-well);
+  flex-shrink: 0;
+  background: var(--win-dither-bg);
+  box-shadow: var(--win-bevel-sunken);
+}
+
+.fgChip,
+.bgChip {
+  position: absolute;
+  width: var(--paint-active-chip);
+  height: var(--paint-active-chip);
+  border: var(--border-thin) solid var(--win-highlight);
+  box-shadow: 0 0 0 var(--border-thin) var(--win-dark-shadow);
+}
+
+.fgChip {
+  top: var(--win-window-pad);
+  left: var(--win-window-pad);
+  background-color: var(--paint-c1);
+}
+
+.bgChip {
+  right: var(--win-window-pad);
+  bottom: var(--win-window-pad);
+  background-color: var(--paint-c15);
+}
+
+.swatchGrid {
+  display: grid;
+  grid-template-columns: repeat(14, var(--paint-swatch-size));
+  gap: var(--win-press-offset);
+  flex-shrink: 0;
+}
+
+.swatch {
+  width: var(--paint-swatch-size);
+  height: var(--paint-swatch-size);
+  padding: 0;
+  border: 0;
+  box-shadow: var(--win-bevel-tray);
+  cursor: var(--win-cursor-pointer);
+}
+
+.swatch:focus-visible {
+  outline: var(--border-thin) dotted var(--win-focus);
+  outline-offset: var(--win-press-offset);
+}
+
+.statusBar {
+  display: flex;
+  align-items: stretch;
+  gap: var(--win-window-pad);
+  flex-shrink: 0;
+  min-height: var(--paint-status-h);
+  padding: var(--win-press-offset) var(--win-window-pad) var(--win-window-pad);
+  background-color: var(--win-face);
+  border-top: var(--border-thin) solid var(--win-shadow);
+}
+
+.statusPaneMain,
+.statusPaneSide {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-1);
+  background-color: var(--win-face);
+  box-shadow: var(--win-bevel-tray);
+  font-size: var(--text-xs);
+  color: var(--win-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusPaneMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.statusPaneSide {
+  width: var(--paint-status-pane-w);
+  flex-shrink: 0;
+}

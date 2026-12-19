@@ -248,6 +248,56 @@
   --wmp-radius-pill: 0.625rem;
   --wmp-radius-xs: 2px;
   --wmp-preview-height: 22rem;
+
+  /* Microsoft Paint tokens */
+  --paint-pasteboard: #808080;
+  --paint-canvas-bg: #ffffff;
+  --paint-handle-blue: #000080;
+
+  --paint-c1: #000000;
+  --paint-c2: #808080;
+  --paint-c3: #800000;
+  --paint-c4: #808000;
+  --paint-c5: #008000;
+  --paint-c6: #008080;
+  --paint-c7: #000080;
+  --paint-c8: #800080;
+  --paint-c9: #808040;
+  --paint-c10: #004040;
+  --paint-c11: #0080ff;
+  --paint-c12: #004080;
+  --paint-c13: #4000ff;
+  --paint-c14: #804000;
+
+  --paint-c15: #ffffff;
+  --paint-c16: #c0c0c0;
+  --paint-c17: #ff0000;
+  --paint-c18: #ffff00;
+  --paint-c19: #00ff00;
+  --paint-c20: #00ffff;
+  --paint-c21: #0000ff;
+  --paint-c22: #ff00ff;
+  --paint-c23: #ffff80;
+  --paint-c24: #00ff80;
+  --paint-c25: #80ffff;
+  --paint-c26: #8080ff;
+  --paint-c27: #ff0080;
+  --paint-c28: #ff8040;
+
+  --paint-menu-height: 1.375rem;
+  --paint-toolbox-w: 3.5rem;
+  --paint-tool-btn: 1.5rem;
+  --paint-tool-icon: 1rem;
+  --paint-tool-opts-h: 3.75rem;
+  --paint-scrollbar-size: 1rem;
+  --paint-handle-size: 3px;
+  --paint-palette-bar-h: 2.75rem;
+  --paint-active-well: 1.875rem;
+  --paint-active-chip: 0.9375rem;
+  --paint-swatch-size: 0.9375rem;
+  --paint-status-h: 1.375rem;
+  --paint-status-pane-w: 5.5rem;
+  --paint-preview-height: 24rem;
 }
 
 /* Light theme hook */

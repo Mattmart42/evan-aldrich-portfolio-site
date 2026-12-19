@@ -135,7 +135,7 @@
   flex-direction: column;
   margin-top: var(--win-window-pad);
   padding: 0;
-  background-color: var(--wmp-screen-bg);
+  background-color: var(--win-face);
   box-shadow: var(--win-bevel-sunken);
 }
 

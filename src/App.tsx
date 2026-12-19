@@ -11,6 +11,7 @@ import { audioManifest } from '@/audio/manifest';
 import { MotionProvider } from '@/motion/MotionProvider';
 import { DesktopIconArt, DesktopIcons } from '@/components/DesktopIcons';
 import { MediaPlayer } from '@/components/MediaPlayer';
+import { Paint } from '@/components/Paint';
 import { Window, type WindowRect } from '@/components/Window';
 import {
   Taskbar,
@@ -28,6 +29,8 @@ const WINDOW_DEFAULT_WIDTH = 416;
 const WINDOW_DEFAULT_HEIGHT = 260;
 const WMP_DEFAULT_WIDTH = 400;
 const WMP_DEFAULT_HEIGHT = 380;
+const PAINT_DEFAULT_WIDTH = 540;
+const PAINT_DEFAULT_HEIGHT = 440;
 const WINDOW_MIN_WIDTH = 260;
 const WINDOW_MIN_HEIGHT = 180;
 const WINDOW_EDGE_GUTTER = 16;
@@ -124,9 +127,22 @@ export function App() {
       const step = isNarrow ? WINDOW_CASCADE_STEP / 2 : WINDOW_CASCADE_STEP;
 
       const isMediaPlayer = shortcut.id === 'reel';
-      const preferredWidth = isMediaPlayer ? WMP_DEFAULT_WIDTH : WINDOW_DEFAULT_WIDTH;
-      const preferredHeight = isMediaPlayer ? WMP_DEFAULT_HEIGHT : WINDOW_DEFAULT_HEIGHT;
-      const title = isMediaPlayer ? siteLabels.mediaPlayer.windowTitle : shortcut.label;
+      const isPaint = shortcut.id === 'paint';
+      const preferredWidth = isPaint
+        ? PAINT_DEFAULT_WIDTH
+        : isMediaPlayer
+          ? WMP_DEFAULT_WIDTH
+          : WINDOW_DEFAULT_WIDTH;
+      const preferredHeight = isPaint
+        ? PAINT_DEFAULT_HEIGHT
+        : isMediaPlayer
+          ? WMP_DEFAULT_HEIGHT
+          : WINDOW_DEFAULT_HEIGHT;
+      const title = isPaint
+        ? siteLabels.paint.windowTitle
+        : isMediaPlayer
+          ? siteLabels.mediaPlayer.windowTitle
+          : shortcut.label;
 
       const width = Math.min(
         preferredWidth,
@@ -265,6 +281,8 @@ export function App() {
               .filter((win) => !win.minimized)
               .map((win) => {
                 const isMediaPlayer = win.id === 'reel';
+                const isPaint = win.id === 'paint';
+                const isFlushApp = isMediaPlayer || isPaint;
 
                 return (
                   <Window
@@ -278,8 +296,8 @@ export function App() {
                     size={{ width: win.width, height: win.height }}
                     minSize={{ width: WINDOW_MIN_WIDTH, height: WINDOW_MIN_HEIGHT }}
                     zIndex={win.zIndex}
-                    statusText={isMediaPlayer ? undefined : siteLabels.window.statusReady}
-                    flushBody={isMediaPlayer}
+                    statusText={isFlushApp ? undefined : siteLabels.window.statusReady}
+                    flushBody={isFlushApp}
                     labels={siteLabels.window}
                     boundsRef={desktopRef}
                     onFocus={() => handleFocusWindow(win.id)}
@@ -291,6 +309,8 @@ export function App() {
                   >
                     {isMediaPlayer ? (
                       <MediaPlayer labels={siteLabels.mediaPlayer} />
+                    ) : isPaint ? (
+                      <Paint labels={siteLabels.paint} />
                     ) : (
                       <div className={styles.windowContent}>
                         <div className={styles.windowHeader}>

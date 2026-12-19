@@ -9,6 +9,7 @@ import { Footer } from '@/components/Footer/Footer';
 import { ClipPlayer } from '@/components/clip/ClipPlayer';
 import { DesktopIcons } from '@/components/DesktopIcons';
 import { MediaPlayer } from '@/components/MediaPlayer';
+import { Paint } from '@/components/Paint';
 import { Window } from '@/components/Window';
 import {
   Taskbar,
@@ -337,6 +338,23 @@ export function Playground() {
               labels={siteLabels.window}
             >
               <MediaPlayer labels={siteLabels.mediaPlayer} />
+            </Window>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Microsoft Paint</h2>
+          <div className={styles.paintPreview}>
+            <Window
+              id="preview-paint"
+              title={siteLabels.paint.windowTitle}
+              icon="paint"
+              active={true}
+              mode="static"
+              flushBody={true}
+              labels={siteLabels.window}
+            >
+              <Paint labels={siteLabels.paint} />
             </Window>
           </div>
         </section>

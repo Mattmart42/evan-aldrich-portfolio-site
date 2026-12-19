@@ -111,6 +111,14 @@ export type SiteLabels = {
     seekLabel: string;
     volumeLabel: string;
   };
+  paint: {
+    windowTitle: string;
+    menuItems: string[];
+    toolsLabel: string;
+    paletteLabel: string;
+    statusHelp: string;
+    toolNames: string[];
+  };
 };
 
 export type DesktopIconKind =
@@ -188,6 +196,31 @@ export const siteLabels: SiteLabels = {
     muteLabel: 'Mute',
     seekLabel: 'Seek bar',
     volumeLabel: 'Volume',
+  },
+  paint: {
+    windowTitle: 'untitled - Paint',
+    menuItems: ['File', 'Edit', 'View', 'Image', 'Options', 'Help'],
+    toolsLabel: 'Paint tools',
+    paletteLabel: 'Color palette',
+    statusHelp: 'For Help, click Help Topics on the Help Menu.',
+    toolNames: [
+      'Free-Form Select',
+      'Select',
+      'Eraser',
+      'Fill With Color',
+      'Pick Color',
+      'Magnifier',
+      'Pencil',
+      'Brush',
+      'Airbrush',
+      'Text',
+      'Line',
+      'Curve',
+      'Rectangle',
+      'Polygon',
+      'Ellipse',
+      'Rounded Rectangle',
+    ],
   },
 };
 
