@@ -113,6 +113,56 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Classic Desktop / Taskbar tokens */
+  --win-face: #c0c0c0;
+  --win-highlight: #ffffff;
+  --win-light: #dfdfdf;
+  --win-shadow: #808080;
+  --win-dark-shadow: #000000;
+  --win-text: #000000;
+  --win-text-muted: #404040;
+  --win-accent: #000080;
+  --win-accent-text: #ffffff;
+  --win-sidebar-bg: #808080;
+  --win-sidebar-text: #dfdfdf;
+  --win-focus: #000000;
+  --win-flag-red: #ff0000;
+  --win-flag-green: #008000;
+  --win-flag-blue: #0000ff;
+  --win-flag-yellow: #ffff00;
+
+  --win-bevel-raised:
+    inset 1px 1px 0 var(--win-highlight),
+    inset -1px -1px 0 var(--win-dark-shadow),
+    inset 2px 2px 0 var(--win-light),
+    inset -2px -2px 0 var(--win-shadow);
+  --win-bevel-sunken:
+    inset 1px 1px 0 var(--win-dark-shadow),
+    inset -1px -1px 0 var(--win-highlight),
+    inset 2px 2px 0 var(--win-shadow),
+    inset -2px -2px 0 var(--win-light);
+  --win-bevel-tray:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-highlight);
+  --win-bevel-bar-top:
+    inset 0 1px 0 var(--win-light),
+    inset 0 2px 0 var(--win-highlight);
+  --win-dither-bg: repeating-conic-gradient(var(--win-face) 0% 25%, var(--win-highlight) 0% 50%) 50% / 2px 2px;
+
+  --win-taskbar-height: 2.5rem;
+  --win-taskbar-pad: 0.25rem;
+  --win-button-pad-x: 0.5rem;
+  --win-button-pad-y: 0.1875rem;
+  --win-divider-width: 2px;
+  --win-press-offset: 1px;
+  --win-icon-size: 1rem;
+  --win-menu-width: 14rem;
+  --win-menu-sidebar-width: 1.75rem;
+  --win-task-min-width: 5.5rem;
+  --win-task-max-width: 11.5rem;
+  --win-clock-min-width: 4.5rem;
+  --win-font-size: 0.8125rem;
 }
 
 /* Light theme hook */

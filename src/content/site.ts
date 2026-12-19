@@ -78,6 +78,14 @@ export type SiteLabels = {
     enterWithSound: string;
     enterSilently: string;
   };
+  taskbar: {
+    startLabel: string;
+    bannerSuffix: string;
+    ariaLabel: string;
+    startMenuLabel: string;
+    openWindowsLabel: string;
+    clockLabel: string;
+  };
 };
 
 export const siteLabels: SiteLabels = {
@@ -106,6 +114,14 @@ export const siteLabels: SiteLabels = {
     enterGateDescription: 'This site includes optional sound. Choose how you would like to enter.',
     enterWithSound: 'Enter with sound',
     enterSilently: 'Enter silently',
+  },
+  taskbar: {
+    startLabel: 'Start',
+    bannerSuffix: '95',
+    ariaLabel: 'Desktop taskbar',
+    startMenuLabel: 'Start menu',
+    openWindowsLabel: 'Open windows',
+    clockLabel: 'Current time',
   },
 };
 
