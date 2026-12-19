@@ -183,6 +183,21 @@
   --win-icon-label-pad-y: 0.125rem;
   --win-icon-label-size: 0.75rem;
   --win-icon-preview-height: 18rem;
+
+  /* Classic Window tokens */
+  --win-title-inactive: #808080;
+  --win-title-inactive-text: #dfdfdf;
+  --win-window-body-bg: #ffffff;
+  --win-window-pad: 0.1875rem;
+  --win-window-width: 26rem;
+  --win-window-min-height: 14rem;
+  --win-window-max-height: 28rem;
+  --win-titlebar-height: 1.75rem;
+  --win-titlebar-pad-x: 0.375rem;
+  --win-ctrl-size: 1.25rem;
+  --win-ctrl-icon-size: 0.625rem;
+  --win-window-action-min-w: 4.5rem;
+  --win-window-preview-height: 20rem;
 }
 
 /* Light theme hook */

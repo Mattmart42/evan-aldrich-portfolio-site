@@ -31,7 +31,7 @@ src/styles/tokens.css    ALL design tokens (color, type, space, motion, z-index)
 src/styles/base.css      reset + global element styles only
 src/site/sections.ts     ordered list of sections; drives nav + render order
 src/sections/<Name>/     one folder per section: Name.tsx + Name.module.css
-src/components/          shared pieces (Header, Footer, Photo, Taskbar, DesktopIcons, clip/)
+src/components/          shared pieces (Header, Footer, Photo, Taskbar, DesktopIcons, Window, clip/)
 src/playground/          dev-only token & section lab (rendered via playground.html)
 playground.html          dev-only style/component lab (noindex)
 src/experience/config.ts experience feature flags (all false by default)

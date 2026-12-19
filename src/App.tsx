@@ -1,11 +1,16 @@
-import { lazy, Suspense, useState } from 'react';
-import { desktopShortcuts, siteContent, siteLabels } from '@/content/site';
+import { lazy, Suspense, useRef, useState } from 'react';
+import {
+  desktopShortcuts,
+  siteContent,
+  siteLabels,
+  type DesktopIconKind,
+} from '@/content/site';
 import { experienceConfig } from '@/experience/config';
-import { sections } from '@/site/sections';
 import { AudioProvider } from '@/audio/AudioProvider';
 import { audioManifest } from '@/audio/manifest';
 import { MotionProvider } from '@/motion/MotionProvider';
-import { DesktopIcons } from '@/components/DesktopIcons';
+import { DesktopIconArt, DesktopIcons } from '@/components/DesktopIcons';
+import { Window } from '@/components/Window';
 import {
   Taskbar,
   type StartMenuItem,
@@ -14,12 +19,35 @@ import {
 } from '@/components/Taskbar';
 import styles from './App.module.css';
 
-const SECTION_ICON_MAP: Record<string, Exclude<TaskbarIconName, 'start'>> = {
-  hero: 'computer',
-  reel: 'media',
-  bio: 'document',
-  awards: 'trophy',
-  contact: 'mail',
+const WINDOW_INITIAL_X = 8;
+const WINDOW_INITIAL_Y = 16;
+const WINDOW_DESKTOP_INITIAL_X = 132;
+const WINDOW_DESKTOP_INITIAL_Y = 36;
+const WINDOW_CASCADE_STEP = 28;
+const WINDOW_CASCADE_SLOTS = 6;
+const MOBILE_BREAKPOINT_PX = 640;
+const WINDOW_BASE_Z = 20;
+
+const ICON_TO_TASKBAR_MAP: Record<DesktopIconKind, Exclude<TaskbarIconName, 'start'>> = {
+  computer: 'computer',
+  disc: 'media',
+  folder: 'folder',
+  notepad: 'document',
+  trophy: 'trophy',
+  paint: 'folder',
+  mail: 'mail',
+  recycle: 'folder',
+};
+
+type OpenWindowState = {
+  id: string;
+  title: string;
+  icon: DesktopIconKind;
+  minimized: boolean;
+  maximized: boolean;
+  x: number;
+  y: number;
+  zIndex: number;
 };
 
 const LazyStageLayer = lazy(() =>
@@ -33,9 +61,13 @@ const LazyMuteToggle = lazy(() =>
 );
 
 export function App() {
+  const desktopRef = useRef<HTMLElement>(null);
+  const nextZRef = useRef(WINDOW_BASE_Z);
+
   const [gateDismissed, setGateDismissed] = useState(false);
-  const [activeWindowId, setActiveWindowId] = useState<string>(sections[0]?.id ?? 'hero');
   const [selectedIconId, setSelectedIconId] = useState<string | null>(null);
+  const [openWindows, setOpenWindows] = useState<OpenWindowState[]>([]);
+  const [activeWindowId, setActiveWindowId] = useState<string | null>(null);
 
   const isGateOpen = experienceConfig.enterGate && !gateDismissed;
   const hasAudioUi =
@@ -44,23 +76,115 @@ export function App() {
     experienceConfig.audioReactiveVars ||
     audioManifest.length > 0;
 
-  const taskbarWindows: TaskbarWindowItem[] = sections.map((section) => ({
-    id: section.id,
-    title: section.label,
-    icon: SECTION_ICON_MAP[section.id] ?? 'folder',
-    active: section.id === activeWindowId,
-  }));
-
-  const startMenuItems: StartMenuItem[] = sections.map((section, index) => ({
-    id: section.id,
-    label: section.label,
-    icon: SECTION_ICON_MAP[section.id] ?? 'folder',
-    separatorBefore: index === sections.length - 1 && sections.length > 1,
-  }));
-
-  const handleSelectWindow = (id: string) => {
-    setActiveWindowId(id);
+  const getNextZ = () => {
+    nextZRef.current += 1;
+    return nextZRef.current;
   };
+
+  const handleFocusWindow = (id: string) => {
+    const zIndex = getNextZ();
+    setActiveWindowId(id);
+    setOpenWindows((prev) =>
+      prev.map((win) => (win.id === id ? { ...win, minimized: false, zIndex } : win)),
+    );
+  };
+
+  const handleOpenShortcut = (id: string) => {
+    const shortcut = desktopShortcuts.find((item) => item.id === id);
+    if (!shortcut) return;
+
+    const zIndex = getNextZ();
+    setActiveWindowId(id);
+
+    setOpenWindows((prev) => {
+      const existing = prev.find((win) => win.id === id);
+      if (existing) {
+        return prev.map((win) =>
+          win.id === id ? { ...win, minimized: false, zIndex } : win,
+        );
+      }
+
+      const desktopWidth = desktopRef.current?.clientWidth ?? window.innerWidth;
+      const desktopHeight = desktopRef.current?.clientHeight ?? window.innerHeight;
+      const isNarrow = desktopWidth < MOBILE_BREAKPOINT_PX;
+      const slot = prev.length % WINDOW_CASCADE_SLOTS;
+
+      const baseX = isNarrow ? WINDOW_INITIAL_X : WINDOW_DESKTOP_INITIAL_X;
+      const baseY = isNarrow ? WINDOW_INITIAL_Y : WINDOW_DESKTOP_INITIAL_Y;
+      const step = isNarrow ? WINDOW_CASCADE_STEP / 2 : WINDOW_CASCADE_STEP;
+
+      const x = Math.min(baseX + slot * step, Math.max(WINDOW_INITIAL_X, desktopWidth - 320));
+      const y = Math.min(baseY + slot * step, Math.max(WINDOW_INITIAL_Y, desktopHeight - 240));
+
+      return [
+        ...prev,
+        {
+          id: shortcut.id,
+          title: shortcut.label,
+          icon: shortcut.icon,
+          minimized: false,
+          maximized: false,
+          x: Math.round(x),
+          y: Math.round(y),
+          zIndex,
+        },
+      ];
+    });
+  };
+
+  const handleMoveWindow = (id: string, pos: { x: number; y: number }) => {
+    setOpenWindows((prev) =>
+      prev.map((win) => (win.id === id ? { ...win, x: pos.x, y: pos.y } : win)),
+    );
+  };
+
+  const handleMinimizeWindow = (id: string) => {
+    setOpenWindows((prev) =>
+      prev.map((win) => (win.id === id ? { ...win, minimized: true } : win)),
+    );
+    setActiveWindowId((prevActive) => (prevActive === id ? null : prevActive));
+  };
+
+  const handleToggleMaximizeWindow = (id: string) => {
+    const zIndex = getNextZ();
+    setActiveWindowId(id);
+    setOpenWindows((prev) =>
+      prev.map((win) =>
+        win.id === id ? { ...win, maximized: !win.maximized, minimized: false, zIndex } : win,
+      ),
+    );
+  };
+
+  const handleCloseWindow = (id: string) => {
+    setOpenWindows((prev) => prev.filter((win) => win.id !== id));
+    setActiveWindowId((prevActive) => (prevActive === id ? null : prevActive));
+  };
+
+  const handleTaskbarWindowClick = (id: string) => {
+    const target = openWindows.find((win) => win.id === id);
+    if (!target) return;
+
+    if (!target.minimized && activeWindowId === id) {
+      handleMinimizeWindow(id);
+    } else {
+      handleFocusWindow(id);
+    }
+  };
+
+  const taskbarWindows: TaskbarWindowItem[] = openWindows.map((win) => ({
+    id: win.id,
+    title: win.title,
+    icon: ICON_TO_TASKBAR_MAP[win.icon],
+    active: !win.minimized && win.id === activeWindowId,
+    minimized: win.minimized,
+  }));
+
+  const startMenuItems: StartMenuItem[] = desktopShortcuts.map((shortcut, index) => ({
+    id: shortcut.id,
+    label: shortcut.label,
+    icon: ICON_TO_TASKBAR_MAP[shortcut.icon],
+    separatorBefore: index === desktopShortcuts.length - 1 && desktopShortcuts.length > 1,
+  }));
 
   return (
     <AudioProvider
@@ -84,18 +208,61 @@ export function App() {
           </a>
 
           <main
+            ref={desktopRef}
             id="main"
             className={styles.desktop}
             tabIndex={-1}
             onClick={() => setSelectedIconId(null)}
           >
             <h1 className="sr-only">{siteContent.person.name}</h1>
+
             <DesktopIcons
               items={desktopShortcuts}
               ariaLabel={siteLabels.desktop.iconsLabel}
               selectedId={selectedIconId}
               onSelect={setSelectedIconId}
+              onOpen={handleOpenShortcut}
             />
+
+            {openWindows
+              .filter((win) => !win.minimized)
+              .map((win) => (
+                <Window
+                  key={win.id}
+                  id={win.id}
+                  title={win.title}
+                  icon={win.icon}
+                  active={win.id === activeWindowId}
+                  maximized={win.maximized}
+                  position={{ x: win.x, y: win.y }}
+                  zIndex={win.zIndex}
+                  statusText={siteLabels.window.statusReady}
+                  labels={siteLabels.window}
+                  boundsRef={desktopRef}
+                  onFocus={() => handleFocusWindow(win.id)}
+                  onMove={(pos) => handleMoveWindow(win.id, pos)}
+                  onMinimize={() => handleMinimizeWindow(win.id)}
+                  onToggleMaximize={() => handleToggleMaximizeWindow(win.id)}
+                  onClose={() => handleCloseWindow(win.id)}
+                >
+                  <div className={styles.windowContent}>
+                    <div className={styles.windowHeader}>
+                      <DesktopIconArt name={win.icon} className={styles.windowIcon} />
+                      <p className={styles.windowHeading}>{win.title}</p>
+                    </div>
+                    <p className={styles.windowCopy}>{siteLabels.window.placeholderBody}</p>
+                    <div className={styles.windowActions}>
+                      <button
+                        type="button"
+                        className={styles.winButton}
+                        onClick={() => handleCloseWindow(win.id)}
+                      >
+                        {siteLabels.window.okLabel}
+                      </button>
+                    </div>
+                  </div>
+                </Window>
+              ))}
           </main>
 
           <Taskbar
@@ -107,8 +274,8 @@ export function App() {
             clockLabel={siteLabels.taskbar.clockLabel}
             windows={taskbarWindows}
             startMenuItems={startMenuItems}
-            onSelectWindow={handleSelectWindow}
-            onSelectStartItem={handleSelectWindow}
+            onSelectWindow={handleTaskbarWindowClick}
+            onSelectStartItem={handleOpenShortcut}
             traySlot={
               experienceConfig.muteToggle ? (
                 <Suspense fallback={null}>

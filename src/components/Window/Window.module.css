@@ -1,0 +1,143 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  padding: var(--win-window-pad);
+  background-color: var(--win-face);
+  color: var(--win-text);
+  box-shadow: var(--win-bevel-raised);
+  font-family: var(--font-body);
+  font-size: var(--win-font-size);
+  line-height: var(--leading-normal);
+}
+
+.floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(var(--win-window-width), calc(100% - var(--space-4)));
+  min-height: var(--win-window-min-height);
+  max-height: min(var(--win-window-max-height), calc(100% - var(--space-4)));
+}
+
+.maximized {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  transform: none;
+}
+
+.static {
+  position: relative;
+  width: min(var(--win-window-width), 100%);
+  min-height: var(--win-window-min-height);
+}
+
+.titlebarActive,
+.titlebarInactive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--win-titlebar-height);
+  padding: var(--win-window-pad) var(--win-titlebar-pad-x);
+  user-select: none;
+  touch-action: none;
+}
+
+.titlebarActive {
+  background-color: var(--win-accent);
+  color: var(--win-accent-text);
+}
+
+.titlebarInactive {
+  background-color: var(--win-title-inactive);
+  color: var(--win-title-inactive-text);
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.titleIcon {
+  flex-shrink: 0;
+  width: var(--win-icon-size);
+  height: var(--win-icon-size);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--win-font-size);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--win-press-offset);
+  flex-shrink: 0;
+}
+
+.ctrlButton {
+  display: inline-grid;
+  place-items: center;
+  width: var(--win-ctrl-size);
+  height: var(--win-ctrl-size);
+  padding: 0;
+  border: 0;
+  background-color: var(--win-face);
+  color: var(--win-text);
+  box-shadow: var(--win-bevel-raised);
+  cursor: pointer;
+}
+
+.ctrlButton:active {
+  box-shadow: var(--win-bevel-sunken);
+  transform: translate(var(--win-press-offset), var(--win-press-offset));
+}
+
+.ctrlButton:focus-visible {
+  outline: var(--border-thin) dotted var(--win-focus);
+  outline-offset: calc(var(--win-divider-width) * -1);
+}
+
+.ctrlIcon {
+  width: var(--win-ctrl-icon-size);
+  height: var(--win-ctrl-icon-size);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin-top: var(--win-window-pad);
+  padding: var(--space-4);
+  background-color: var(--win-window-body-bg);
+  color: var(--win-text);
+  box-shadow: var(--win-bevel-sunken);
+}
+
+.statusBar {
+  margin-top: var(--win-window-pad);
+  padding: var(--win-window-pad) var(--win-button-pad-x);
+  background-color: var(--win-face);
+  color: var(--win-text-muted);
+  box-shadow: var(--win-bevel-tray);
+  font-size: var(--text-xs);
+}
+
+.statusText {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

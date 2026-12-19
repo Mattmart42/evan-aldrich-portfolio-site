@@ -89,6 +89,15 @@ export type SiteLabels = {
   desktop: {
     iconsLabel: string;
   };
+  window: {
+    minimizeLabel: string;
+    maximizeLabel: string;
+    restoreLabel: string;
+    closeLabel: string;
+    okLabel: string;
+    placeholderBody: string;
+    statusReady: string;
+  };
 };
 
 export type DesktopIconKind =
@@ -144,6 +153,15 @@ export const siteLabels: SiteLabels = {
   },
   desktop: {
     iconsLabel: 'Desktop icons',
+  },
+  window: {
+    minimizeLabel: 'Minimize',
+    maximizeLabel: 'Maximize',
+    restoreLabel: 'Restore',
+    closeLabel: 'Close',
+    okLabel: 'OK',
+    placeholderBody: 'This window is ready for portfolio content.',
+    statusReady: 'Ready',
   },
 };
 

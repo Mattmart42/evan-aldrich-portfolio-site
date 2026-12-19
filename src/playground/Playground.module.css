@@ -213,3 +213,12 @@
   background-color: var(--win-desktop-bg);
   overflow: hidden;
 }
+
+.windowPreview {
+  min-height: var(--win-window-preview-height);
+  padding: var(--space-5);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--win-desktop-bg);
+  display: grid;
+  place-items: center;
+}

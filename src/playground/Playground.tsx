@@ -8,6 +8,7 @@ import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
 import { ClipPlayer } from '@/components/clip/ClipPlayer';
 import { DesktopIcons } from '@/components/DesktopIcons';
+import { Window } from '@/components/Window';
 import {
   Taskbar,
   type StartMenuItem,
@@ -302,6 +303,23 @@ export function Playground() {
                 onSelect={setSelectedIconId}
               />
             </div>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Popup Window</h2>
+          <div className={styles.windowPreview}>
+            <Window
+              id="preview"
+              title="My Computer"
+              icon="computer"
+              active={true}
+              mode="static"
+              statusText={siteLabels.window.statusReady}
+              labels={siteLabels.window}
+            >
+              <p>{siteLabels.window.placeholderBody}</p>
+            </Window>
           </div>
         </section>
 
