@@ -7,7 +7,22 @@ import { audioManifest } from '@/audio/manifest';
 import { MotionProvider } from '@/motion/MotionProvider';
 import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
+import {
+  Taskbar,
+  type StartMenuItem,
+  type TaskbarIconName,
+  type TaskbarWindowItem,
+} from '@/components/Taskbar';
+import { prefersReducedMotion } from '@/motion/tokens';
 import styles from './App.module.css';
+
+const SECTION_ICON_MAP: Record<string, Exclude<TaskbarIconName, 'start'>> = {
+  hero: 'computer',
+  reel: 'media',
+  bio: 'document',
+  awards: 'trophy',
+  contact: 'mail',
+};
 
 const LazyStageLayer = lazy(() =>
   import('@/layers/StageLayer').then((mod) => ({ default: mod.StageLayer })),
@@ -21,6 +36,7 @@ const LazyMuteToggle = lazy(() =>
 
 export function App() {
   const [gateDismissed, setGateDismissed] = useState(false);
+  const [activeWindowId, setActiveWindowId] = useState<string>(sections[0]?.id ?? 'hero');
 
   const isGateOpen = experienceConfig.enterGate && !gateDismissed;
   const hasAudioUi =
@@ -28,6 +44,32 @@ export function App() {
     experienceConfig.muteToggle ||
     experienceConfig.audioReactiveVars ||
     audioManifest.length > 0;
+
+  const taskbarWindows: TaskbarWindowItem[] = sections.map((section) => ({
+    id: section.id,
+    title: section.label,
+    icon: SECTION_ICON_MAP[section.id] ?? 'folder',
+    active: section.id === activeWindowId,
+  }));
+
+  const startMenuItems: StartMenuItem[] = sections.map((section, index) => ({
+    id: section.id,
+    label: section.label,
+    icon: SECTION_ICON_MAP[section.id] ?? 'folder',
+    href: `#${section.id}`,
+    separatorBefore: index === sections.length - 1 && sections.length > 1,
+  }));
+
+  const handleSelectWindow = (id: string) => {
+    setActiveWindowId(id);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+  };
 
   return (
     <AudioProvider
@@ -81,6 +123,20 @@ export function App() {
           </main>
 
           <Footer name={siteContent.person.name} note={siteLabels.footerNote} />
+
+          <Taskbar
+            startLabel={siteLabels.taskbar.startLabel}
+            brandBanner={`${siteContent.person.name} ${siteLabels.taskbar.bannerSuffix}`}
+            ariaLabel={siteLabels.taskbar.ariaLabel}
+            startMenuLabel={siteLabels.taskbar.startMenuLabel}
+            openWindowsLabel={siteLabels.taskbar.openWindowsLabel}
+            clockLabel={siteLabels.taskbar.clockLabel}
+            windows={taskbarWindows}
+            startMenuItems={startMenuItems}
+            onSelectWindow={handleSelectWindow}
+            onSelectStartItem={handleSelectWindow}
+            position="fixed"
+          />
         </div>
 
         {isGateOpen && (
