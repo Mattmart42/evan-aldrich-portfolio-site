@@ -1,4 +1,5 @@
 import type { DesktopIconKind } from '@/content/site';
+import { WinDiskIcon } from './WinDiskIcon';
 import { WinFolderIcon } from './WinFolderIcon';
 import { WinRecycleIcon } from './WinRecycleIcon';
 
@@ -46,52 +47,7 @@ export function DesktopIconArt({ name, className }: DesktopIconArtProps) {
       );
 
     case 'disc':
-      return (
-        <svg
-          className={className}
-          viewBox="0 0 32 32"
-          width="32"
-          height="32"
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-        >
-          {/* CD-ROM outer disc */}
-          <rect x="11" y="3" width="10" height="2" fill="var(--win-dark-shadow)" />
-          <rect x="8" y="5" width="3" height="2" fill="var(--win-dark-shadow)" />
-          <rect x="21" y="5" width="3" height="2" fill="var(--win-dark-shadow)" />
-          <rect x="6" y="7" width="2" height="3" fill="var(--win-dark-shadow)" />
-          <rect x="24" y="7" width="2" height="3" fill="var(--win-dark-shadow)" />
-          <rect x="4" y="10" width="2" height="10" fill="var(--win-dark-shadow)" />
-          <rect x="26" y="10" width="2" height="10" fill="var(--win-dark-shadow)" />
-          <rect x="6" y="20" width="2" height="3" fill="var(--win-dark-shadow)" />
-          <rect x="24" y="20" width="2" height="3" fill="var(--win-dark-shadow)" />
-          <rect x="8" y="23" width="3" height="2" fill="var(--win-dark-shadow)" />
-          <rect x="21" y="23" width="3" height="2" fill="var(--win-dark-shadow)" />
-          <rect x="11" y="25" width="10" height="2" fill="var(--win-dark-shadow)" />
-          {/* Disc body */}
-          <rect x="11" y="5" width="10" height="20" fill="var(--win-light)" />
-          <rect x="8" y="7" width="16" height="16" fill="var(--win-light)" />
-          <rect x="6" y="10" width="20" height="10" fill="var(--win-light)" />
-          {/* Rainbow glint wedges */}
-          <rect x="10" y="6" width="5" height="4" fill="var(--win-icon-cyan)" />
-          <rect x="8" y="8" width="4" height="4" fill="var(--win-flag-green)" />
-          <rect x="7" y="10" width="3" height="3" fill="var(--win-icon-folder)" />
-          <rect x="18" y="18" width="5" height="4" fill="var(--win-icon-cyan)" />
-          <rect x="20" y="16" width="4" height="4" fill="var(--win-icon-magenta)" />
-          <rect x="16" y="20" width="4" height="4" fill="var(--win-flag-blue)" />
-          <rect x="19" y="8" width="4" height="3" fill="var(--win-highlight)" />
-          <rect x="9" y="19" width="4" height="3" fill="var(--win-highlight)" />
-          {/* Center ring & spindle hole */}
-          <rect x="13" y="12" width="6" height="6" fill="var(--win-shadow)" />
-          <rect x="14" y="13" width="4" height="4" fill="var(--win-dark-shadow)" />
-          <rect x="15" y="14" width="2" height="2" fill="var(--win-desktop-bg)" />
-          {/* Bottom drive accent */}
-          <rect x="2" y="24" width="16" height="5" fill="var(--win-dark-shadow)" />
-          <rect x="3" y="25" width="14" height="3" fill="var(--win-face)" />
-          <rect x="3" y="25" width="14" height="1" fill="var(--win-highlight)" />
-          <rect x="5" y="26" width="2" height="1" fill="var(--win-flag-green)" />
-        </svg>
-      );
+      return <WinDiskIcon className={className} />;
 
     case 'folder':
       return <WinFolderIcon className={className} />;

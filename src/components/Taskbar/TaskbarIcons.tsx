@@ -1,4 +1,4 @@
-import { WinFolderIcon, WinRecycleIcon } from '@/components/DesktopIcons';
+import { WinDiskIcon, WinFolderIcon, WinRecycleIcon } from '@/components/DesktopIcons';
 
 export type TaskbarIconName =
   | 'start'
@@ -67,22 +67,7 @@ export function TaskbarIcon({ name, className }: TaskbarIconProps) {
       return <WinFolderIcon className={className} size={16} />;
 
     case 'media':
-      return (
-        <svg
-          className={className}
-          viewBox="0 0 16 16"
-          width="16"
-          height="16"
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-        >
-          <rect x="1" y="2" width="14" height="12" fill="var(--win-dark-shadow)" />
-          <rect x="2" y="3" width="12" height="10" fill="var(--win-accent)" />
-          <rect x="3" y="4" width="1" height="8" fill="var(--win-highlight)" />
-          <rect x="12" y="4" width="1" height="8" fill="var(--win-highlight)" />
-          <polygon points="6,5 11,8 6,11" fill="var(--win-flag-yellow)" />
-        </svg>
-      );
+      return <WinDiskIcon className={className} size={16} />;
 
     case 'document':
       return (
