@@ -47,7 +47,7 @@ const ICON_TO_TASKBAR_MAP: Record<DesktopIconKind, Exclude<TaskbarIconName, 'sta
   trophy: 'trophy',
   paint: 'folder',
   mail: 'mail',
-  recycle: 'folder',
+  recycle: 'recycle',
 };
 
 type OpenWindowState = {

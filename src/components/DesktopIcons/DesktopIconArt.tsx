@@ -1,5 +1,6 @@
 import type { DesktopIconKind } from '@/content/site';
 import { WinFolderIcon } from './WinFolderIcon';
+import { WinRecycleIcon } from './WinRecycleIcon';
 
 export type DesktopIconArtProps = {
   name: DesktopIconKind;
@@ -236,36 +237,6 @@ export function DesktopIconArt({ name, className }: DesktopIconArtProps) {
       );
 
     case 'recycle':
-      return (
-        <svg
-          className={className}
-          viewBox="0 0 32 32"
-          width="32"
-          height="32"
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-        >
-          {/* Rim */}
-          <rect x="6" y="4" width="20" height="4" fill="var(--win-dark-shadow)" />
-          <rect x="7" y="5" width="18" height="2" fill="var(--win-shadow)" />
-          <rect x="8" y="5" width="16" height="1" fill="var(--win-light)" />
-          {/* Crumpled paper poking out */}
-          <rect x="10" y="2" width="5" height="3" fill="var(--win-icon-paper)" />
-          <rect x="16" y="3" width="6" height="2" fill="var(--win-light)" />
-          {/* Basket body */}
-          <rect x="7" y="8" width="18" height="20" fill="var(--win-dark-shadow)" />
-          <rect x="8" y="8" width="16" height="19" fill="var(--win-face)" />
-          <rect x="8" y="8" width="3" height="19" fill="var(--win-highlight)" />
-          <rect x="21" y="8" width="3" height="19" fill="var(--win-shadow)" />
-          {/* Bottom rim */}
-          <rect x="9" y="27" width="14" height="2" fill="var(--win-dark-shadow)" />
-          <rect x="10" y="27" width="12" height="1" fill="var(--win-shadow)" />
-          {/* Green recycling arrows */}
-          <rect x="14" y="12" width="4" height="2" fill="var(--win-flag-green)" />
-          <rect x="12" y="14" width="2" height="4" fill="var(--win-flag-green)" />
-          <rect x="18" y="14" width="2" height="4" fill="var(--win-flag-green)" />
-          <rect x="13" y="19" width="6" height="2" fill="var(--win-flag-green)" />
-        </svg>
-      );
+      return <WinRecycleIcon className={className} />;
   }
 }

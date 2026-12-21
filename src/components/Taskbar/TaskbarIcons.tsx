@@ -1,4 +1,4 @@
-import { WinFolderIcon } from '@/components/DesktopIcons';
+import { WinFolderIcon, WinRecycleIcon } from '@/components/DesktopIcons';
 
 export type TaskbarIconName =
   | 'start'
@@ -7,7 +7,8 @@ export type TaskbarIconName =
   | 'media'
   | 'document'
   | 'trophy'
-  | 'mail';
+  | 'mail'
+  | 'recycle';
 
 export type TaskbarIconProps = {
   name: TaskbarIconName;
@@ -143,5 +144,8 @@ export function TaskbarIcon({ name, className }: TaskbarIconProps) {
           <rect x="2" y="11" width="12" height="1" fill="var(--win-light)" />
         </svg>
       );
+
+    case 'recycle':
+      return <WinRecycleIcon className={className} size={16} />;
   }
 }

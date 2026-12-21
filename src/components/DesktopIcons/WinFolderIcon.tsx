@@ -1,3 +1,5 @@
+import { buildPixelPaths } from './pixelGrid';
+
 const FOLDER_PIXEL_GRID: readonly string[] = [
   '................................',
   '................................',
@@ -43,48 +45,7 @@ const FOLDER_COLOR_TOKENS: Readonly<Record<string, string>> = {
   B: 'var(--win-dark-shadow)',
 };
 
-type FolderPathLayer = {
-  key: string;
-  fill: string;
-  d: string;
-};
-
-function buildFolderPaths(grid: readonly string[]): FolderPathLayer[] {
-  const segmentsByKey: Record<string, string[]> = {};
-  for (const key of Object.keys(FOLDER_COLOR_TOKENS)) {
-    segmentsByKey[key] = [];
-  }
-
-  for (let y = 0; y < grid.length; y++) {
-    const row = grid[y];
-    let x = 0;
-    while (x < row.length) {
-      const ch = row[x];
-      if (ch !== '.' && segmentsByKey[ch]) {
-        let end = x + 1;
-        while (end < row.length && row[end] === ch) {
-          end++;
-        }
-        const run = end - x;
-        segmentsByKey[ch].push(`M${x} ${y}h${run}v1h-${run}z`);
-        x = end;
-      } else {
-        x++;
-      }
-    }
-  }
-
-  const layers: FolderPathLayer[] = [];
-  for (const [key, fill] of Object.entries(FOLDER_COLOR_TOKENS)) {
-    const d = segmentsByKey[key].join('');
-    if (d) {
-      layers.push({ key, fill, d });
-    }
-  }
-  return layers;
-}
-
-const FOLDER_PATHS = buildFolderPaths(FOLDER_PIXEL_GRID);
+const FOLDER_PATHS = buildPixelPaths(FOLDER_PIXEL_GRID, FOLDER_COLOR_TOKENS);
 
 export type WinFolderIconProps = {
   className?: string;
