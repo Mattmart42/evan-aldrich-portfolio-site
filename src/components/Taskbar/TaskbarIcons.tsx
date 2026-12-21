@@ -1,3 +1,5 @@
+import { WinFolderIcon } from '@/components/DesktopIcons';
+
 export type TaskbarIconName =
   | 'start'
   | 'computer'
@@ -61,23 +63,7 @@ export function TaskbarIcon({ name, className }: TaskbarIconProps) {
       );
 
     case 'folder':
-      return (
-        <svg
-          className={className}
-          viewBox="0 0 16 16"
-          width="16"
-          height="16"
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-        >
-          <rect x="1" y="3" width="6" height="2" fill="var(--win-dark-shadow)" />
-          <rect x="2" y="4" width="4" height="1" fill="var(--win-flag-yellow)" />
-          <rect x="1" y="5" width="14" height="9" fill="var(--win-dark-shadow)" />
-          <rect x="2" y="6" width="12" height="7" fill="var(--win-flag-yellow)" />
-          <rect x="2" y="6" width="12" height="1" fill="var(--win-highlight)" />
-          <rect x="2" y="12" width="12" height="1" fill="var(--win-shadow)" />
-        </svg>
-      );
+      return <WinFolderIcon className={className} size={16} />;
 
     case 'media':
       return (

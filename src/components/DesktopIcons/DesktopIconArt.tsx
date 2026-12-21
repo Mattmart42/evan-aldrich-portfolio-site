@@ -1,4 +1,5 @@
 import type { DesktopIconKind } from '@/content/site';
+import { WinFolderIcon } from './WinFolderIcon';
 
 export type DesktopIconArtProps = {
   name: DesktopIconKind;
@@ -92,34 +93,7 @@ export function DesktopIconArt({ name, className }: DesktopIconArtProps) {
       );
 
     case 'folder':
-      return (
-        <svg
-          className={className}
-          viewBox="0 0 32 32"
-          width="32"
-          height="32"
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-        >
-          {/* Folder tab */}
-          <rect x="3" y="6" width="11" height="4" fill="var(--win-dark-shadow)" />
-          <rect x="4" y="7" width="9" height="3" fill="var(--win-icon-folder)" />
-          <rect x="4" y="7" width="9" height="1" fill="var(--win-highlight)" />
-          {/* Back sheet */}
-          <rect x="3" y="9" width="25" height="17" fill="var(--win-dark-shadow)" />
-          <rect x="4" y="10" width="23" height="15" fill="var(--win-icon-folder-shade)" />
-          <rect x="4" y="10" width="23" height="1" fill="var(--win-icon-folder)" />
-          {/* Paper peeking out */}
-          <rect x="6" y="11" width="19" height="4" fill="var(--win-icon-paper)" />
-          {/* Front flap */}
-          <rect x="4" y="13" width="25" height="13" fill="var(--win-dark-shadow)" />
-          <rect x="5" y="14" width="23" height="11" fill="var(--win-icon-folder)" />
-          <rect x="5" y="14" width="23" height="1" fill="var(--win-highlight)" />
-          <rect x="5" y="14" width="1" height="11" fill="var(--win-highlight)" />
-          <rect x="5" y="24" width="23" height="1" fill="var(--win-icon-folder-shade)" />
-          <rect x="27" y="15" width="1" height="10" fill="var(--win-icon-folder-shade)" />
-        </svg>
-      );
+      return <WinFolderIcon className={className} />;
 
     case 'notepad':
       return (

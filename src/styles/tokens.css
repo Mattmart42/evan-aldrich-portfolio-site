@@ -171,6 +171,11 @@
   /* Desktop Icon tokens */
   --win-icon-folder: #f0d850;
   --win-icon-folder-shade: #b89820;
+  --win-folder-yellow: #ecf23b;
+  --win-folder-tan: #cabcb3;
+  --win-folder-olive: #80870e;
+  --win-folder-outline: #88817c;
+  --win-folder-silver: #bebec6;
   --win-icon-cyan: #00d8d8;
   --win-icon-magenta: #d840b8;
   --win-icon-paper: #ffffff;
