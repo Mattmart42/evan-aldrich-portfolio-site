@@ -1,6 +1,7 @@
 import type { DesktopIconKind } from '@/content/site';
 import { WinDiskIcon } from './WinDiskIcon';
 import { WinFolderIcon } from './WinFolderIcon';
+import { WinPaintIcon } from './WinPaintIcon';
 import { WinRecycleIcon } from './WinRecycleIcon';
 
 export type DesktopIconArtProps = {
@@ -120,39 +121,7 @@ export function DesktopIconArt({ name, className }: DesktopIconArtProps) {
       );
 
     case 'paint':
-      return (
-        <svg
-          className={className}
-          viewBox="0 0 32 32"
-          width="32"
-          height="32"
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-        >
-          {/* Palette outline & body */}
-          <rect x="6" y="7" width="18" height="18" fill="var(--win-dark-shadow)" />
-          <rect x="4" y="11" width="22" height="10" fill="var(--win-dark-shadow)" />
-          <rect x="7" y="8" width="16" height="16" fill="var(--win-icon-folder)" />
-          <rect x="5" y="12" width="20" height="8" fill="var(--win-icon-folder)" />
-          <rect x="7" y="8" width="14" height="1" fill="var(--win-highlight)" />
-          <rect x="7" y="23" width="15" height="1" fill="var(--win-icon-folder-shade)" />
-          {/* Thumb hole */}
-          <rect x="18" y="18" width="4" height="4" fill="var(--win-dark-shadow)" />
-          <rect x="19" y="19" width="2" height="2" fill="var(--win-desktop-bg)" />
-          {/* Paint dabs */}
-          <rect x="8" y="11" width="4" height="3" fill="var(--win-flag-red)" />
-          <rect x="13" y="9" width="4" height="3" fill="var(--win-flag-green)" />
-          <rect x="7" y="16" width="4" height="3" fill="var(--win-flag-blue)" />
-          <rect x="11" y="20" width="4" height="3" fill="var(--win-icon-magenta)" />
-          {/* Paintbrush */}
-          <rect x="26" y="4" width="2" height="3" fill="var(--win-dark-shadow)" />
-          <rect x="24" y="7" width="2" height="3" fill="var(--win-dark-shadow)" />
-          <rect x="22" y="10" width="2" height="3" fill="var(--win-dark-shadow)" />
-          <rect x="20" y="13" width="2" height="3" fill="var(--win-shadow)" />
-          <rect x="17" y="15" width="3" height="3" fill="var(--win-dark-shadow)" />
-          <rect x="18" y="16" width="2" height="2" fill="var(--win-icon-cyan)" />
-        </svg>
-      );
+      return <WinPaintIcon className={className} />;
 
     case 'mail':
       return (

@@ -45,7 +45,7 @@ const ICON_TO_TASKBAR_MAP: Record<DesktopIconKind, Exclude<TaskbarIconName, 'sta
   folder: 'folder',
   notepad: 'document',
   trophy: 'trophy',
-  paint: 'folder',
+  paint: 'paint',
   mail: 'mail',
   recycle: 'recycle',
 };
