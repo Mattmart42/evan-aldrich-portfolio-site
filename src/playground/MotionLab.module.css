@@ -45,7 +45,7 @@
   background-color: var(--color-bg);
   color: var(--color-text);
   font-size: var(--text-xs);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .revealBox {

@@ -1,16 +1,70 @@
 .page {
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-.main {
+.desktop {
+  position: relative;
   flex: 1;
+  min-height: 0;
   width: 100%;
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding: var(--space-6) var(--gutter) var(--space-8);
+  overflow: hidden;
+  background-color: var(--win-desktop-bg);
+}
+
+.windowContent {
   display: flex;
   flex-direction: column;
-  gap: var(--section-gap);
+  gap: var(--space-4);
+}
+
+.windowHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.windowIcon {
+  flex-shrink: 0;
+  width: var(--win-desktop-icon-size);
+  height: var(--win-desktop-icon-size);
+}
+
+.windowHeading {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--win-text);
+}
+
+.windowCopy {
+  color: var(--win-text-muted);
+}
+
+.windowActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.winButton {
+  min-width: var(--win-window-action-min-w);
+  padding: var(--win-button-pad-y) var(--win-button-pad-x);
+  border: 0;
+  background-color: var(--win-face);
+  color: var(--win-text);
+  box-shadow: var(--win-bevel-raised);
+  font-size: var(--win-font-size);
+  cursor: var(--win-cursor-pointer);
+}
+
+.winButton:active {
+  box-shadow: var(--win-bevel-sunken);
+  transform: translate(var(--win-press-offset), var(--win-press-offset));
+}
+
+.winButton:focus-visible {
+  outline: var(--border-thin) dotted var(--win-focus);
+  outline-offset: calc(var(--space-1) * -1);
 }

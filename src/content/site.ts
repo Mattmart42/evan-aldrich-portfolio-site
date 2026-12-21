@@ -78,6 +78,63 @@ export type SiteLabels = {
     enterWithSound: string;
     enterSilently: string;
   };
+  taskbar: {
+    startLabel: string;
+    bannerSuffix: string;
+    ariaLabel: string;
+    startMenuLabel: string;
+    openWindowsLabel: string;
+    clockLabel: string;
+  };
+  desktop: {
+    iconsLabel: string;
+  };
+  window: {
+    minimizeLabel: string;
+    maximizeLabel: string;
+    restoreLabel: string;
+    closeLabel: string;
+    okLabel: string;
+    placeholderBody: string;
+    statusReady: string;
+  };
+  mediaPlayer: {
+    windowTitle: string;
+    menuItems: string[];
+    statusReady: string;
+    controlsLabel: string;
+    playLabel: string;
+    stopLabel: string;
+    previousLabel: string;
+    nextLabel: string;
+    muteLabel: string;
+    seekLabel: string;
+    volumeLabel: string;
+  };
+  paint: {
+    windowTitle: string;
+    menuItems: string[];
+    toolsLabel: string;
+    paletteLabel: string;
+    statusHelp: string;
+    toolNames: string[];
+  };
+};
+
+export type DesktopIconKind =
+  | 'computer'
+  | 'disc'
+  | 'folder'
+  | 'notepad'
+  | 'trophy'
+  | 'paint'
+  | 'mail'
+  | 'recycle';
+
+export type DesktopShortcut = {
+  id: string;
+  label: string;
+  icon: DesktopIconKind;
 };
 
 export const siteLabels: SiteLabels = {
@@ -107,7 +164,76 @@ export const siteLabels: SiteLabels = {
     enterWithSound: 'Enter with sound',
     enterSilently: 'Enter silently',
   },
+  taskbar: {
+    startLabel: 'Start',
+    bannerSuffix: '95',
+    ariaLabel: 'Desktop taskbar',
+    startMenuLabel: 'Start menu',
+    openWindowsLabel: 'Open windows',
+    clockLabel: 'Current time',
+  },
+  desktop: {
+    iconsLabel: 'Desktop icons',
+  },
+  window: {
+    minimizeLabel: 'Minimize',
+    maximizeLabel: 'Maximize',
+    restoreLabel: 'Restore',
+    closeLabel: 'Close',
+    okLabel: 'OK',
+    placeholderBody: 'This window is ready for portfolio content.',
+    statusReady: 'Ready',
+  },
+  mediaPlayer: {
+    windowTitle: 'Windows Media Player',
+    menuItems: ['File', 'View', 'Play', 'Tools', 'Help'],
+    statusReady: 'Ready',
+    controlsLabel: 'Media playback controls',
+    playLabel: 'Play',
+    stopLabel: 'Stop',
+    previousLabel: 'Previous',
+    nextLabel: 'Next',
+    muteLabel: 'Mute',
+    seekLabel: 'Seek bar',
+    volumeLabel: 'Volume',
+  },
+  paint: {
+    windowTitle: 'untitled - Paint',
+    menuItems: ['File', 'Edit', 'View', 'Image', 'Options', 'Help'],
+    toolsLabel: 'Paint tools',
+    paletteLabel: 'Color palette',
+    statusHelp: 'For Help, click Help Topics on the Help Menu.',
+    toolNames: [
+      'Free-Form Select',
+      'Select',
+      'Eraser',
+      'Fill With Color',
+      'Pick Color',
+      'Magnifier',
+      'Pencil',
+      'Brush',
+      'Airbrush',
+      'Text',
+      'Line',
+      'Curve',
+      'Rectangle',
+      'Polygon',
+      'Ellipse',
+      'Rounded Rectangle',
+    ],
+  },
 };
+
+export const desktopShortcuts: DesktopShortcut[] = [
+  { id: 'my-computer', label: 'My Computer', icon: 'computer' },
+  { id: 'reel', label: 'Reel', icon: 'disc' },
+  { id: 'projects', label: 'Projects', icon: 'folder' },
+  { id: 'bio', label: 'Bio.txt', icon: 'notepad' },
+  { id: 'awards', label: 'Awards', icon: 'trophy' },
+  { id: 'paint', label: 'Paint', icon: 'paint' },
+  { id: 'contact', label: 'Contact', icon: 'mail' },
+  { id: 'recycle-bin', label: 'Recycle Bin', icon: 'recycle' },
+];
 
 export const siteContent: SiteContent = {
   person: {

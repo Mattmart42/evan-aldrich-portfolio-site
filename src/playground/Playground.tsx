@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { siteContent, siteLabels } from '@/content/site';
+import { desktopShortcuts, siteContent, siteLabels } from '@/content/site';
 import { sections } from '@/site/sections';
 import { AudioProvider, EnterGate } from '@/audio';
 import { MotionProvider } from '@/motion';
@@ -7,10 +7,28 @@ import { StageLayer } from '@/layers';
 import { Header } from '@/components/Header/Header';
 import { Footer } from '@/components/Footer/Footer';
 import { ClipPlayer } from '@/components/clip/ClipPlayer';
+import { DesktopIcons } from '@/components/DesktopIcons';
+import { MediaPlayer } from '@/components/MediaPlayer';
+import { Paint } from '@/components/Paint';
+import { Window } from '@/components/Window';
+import {
+  Taskbar,
+  type StartMenuItem,
+  type TaskbarIconName,
+  type TaskbarWindowItem,
+} from '@/components/Taskbar';
 import { MotionLab } from './MotionLab';
 import { StageLab } from './StageLab';
 import { AudioLab } from './AudioLab';
 import styles from './Playground.module.css';
+
+const SECTION_ICON_MAP: Record<string, Exclude<TaskbarIconName, 'start'>> = {
+  hero: 'computer',
+  reel: 'media',
+  bio: 'document',
+  awards: 'trophy',
+  contact: 'mail',
+};
 
 type ThemeMode = 'dark' | 'light';
 
@@ -94,9 +112,25 @@ function readComputedTokens(names: readonly string[]): Record<string, string> {
 export function Playground() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [gateOpen, setGateOpen] = useState(false);
+  const [activeTaskbarId, setActiveTaskbarId] = useState<string>(sections[0]?.id ?? 'hero');
+  const [selectedIconId, setSelectedIconId] = useState<string | null>(null);
   const [tokenValues, setTokenValues] = useState<Record<string, string>>(() =>
     readComputedTokens(ALL_TOKENS),
   );
+
+  const previewWindows: TaskbarWindowItem[] = sections.map((section) => ({
+    id: section.id,
+    title: section.label,
+    icon: SECTION_ICON_MAP[section.id] ?? 'folder',
+    active: section.id === activeTaskbarId,
+  }));
+
+  const previewMenuItems: StartMenuItem[] = sections.map((section, index) => ({
+    id: section.id,
+    label: section.label,
+    icon: SECTION_ICON_MAP[section.id] ?? 'folder',
+    separatorBefore: index === sections.length - 1 && sections.length > 1,
+  }));
 
   useEffect(() => {
     applyThemeAttribute(theme);
@@ -252,6 +286,125 @@ export function Playground() {
         <section className={styles.panel}>
           <h2 className={styles.panelHeading}>Audio Lab</h2>
           <AudioLab onOpenEnterGate={() => setGateOpen(true)} />
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Cursors</h2>
+          <div className={styles.cursorGrid}>
+            <div className={styles.cursorPadDefault}>
+              <img
+                className={styles.cursorPreviewImg}
+                src="/cursors/win-arrow.png"
+                alt="Retro arrow cursor preview"
+                width={24}
+                height={24}
+              />
+              <code className={styles.cursorPadLabel}>Hover to test arrow (--win-cursor-default)</code>
+            </div>
+            <div className={styles.cursorPadPointer}>
+              <img
+                className={styles.cursorPreviewImg}
+                src="/cursors/win-pointer.png"
+                alt="Retro pointing hand cursor preview"
+                width={24}
+                height={24}
+              />
+              <code className={styles.cursorPadLabel}>Hover to test pointer (--win-cursor-pointer)</code>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Desktop Icons</h2>
+          <div className={styles.sectionFrame}>
+            <p className={styles.sampleLabel}>
+              Retro desktop shortcuts — selected: {selectedIconId ?? 'none'}
+            </p>
+            <div
+              className={styles.desktopPreview}
+              onClick={() => setSelectedIconId(null)}
+            >
+              <DesktopIcons
+                items={desktopShortcuts}
+                ariaLabel={siteLabels.desktop.iconsLabel}
+                selectedId={selectedIconId}
+                onSelect={setSelectedIconId}
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Popup Window</h2>
+          <div className={styles.windowPreview}>
+            <Window
+              id="preview"
+              title="My Computer"
+              icon="computer"
+              active={true}
+              mode="static"
+              statusText={siteLabels.window.statusReady}
+              labels={siteLabels.window}
+            >
+              <p>{siteLabels.window.placeholderBody}</p>
+            </Window>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Windows Media Player</h2>
+          <div className={styles.wmpPreview}>
+            <Window
+              id="preview-wmp"
+              title={siteLabels.mediaPlayer.windowTitle}
+              icon="disc"
+              active={true}
+              mode="static"
+              flushBody={true}
+              labels={siteLabels.window}
+            >
+              <MediaPlayer labels={siteLabels.mediaPlayer} />
+            </Window>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Microsoft Paint</h2>
+          <div className={styles.paintPreview}>
+            <Window
+              id="preview-paint"
+              title={siteLabels.paint.windowTitle}
+              icon="paint"
+              active={true}
+              mode="static"
+              flushBody={true}
+              labels={siteLabels.window}
+            >
+              <Paint labels={siteLabels.paint} />
+            </Window>
+          </div>
+        </section>
+
+        <section className={styles.panel}>
+          <h2 className={styles.panelHeading}>Taskbar</h2>
+          <div className={styles.sectionFrame}>
+            <p className={styles.sampleLabel}>
+              Bottom taskbar (static preview) — active: {activeTaskbarId}
+            </p>
+            <Taskbar
+              startLabel={siteLabels.taskbar.startLabel}
+              brandBanner={`${siteContent.person.name} ${siteLabels.taskbar.bannerSuffix}`}
+              ariaLabel={siteLabels.taskbar.ariaLabel}
+              startMenuLabel={siteLabels.taskbar.startMenuLabel}
+              openWindowsLabel={siteLabels.taskbar.openWindowsLabel}
+              clockLabel={siteLabels.taskbar.clockLabel}
+              windows={previewWindows}
+              startMenuItems={previewMenuItems}
+              onSelectWindow={setActiveTaskbarId}
+              onSelectStartItem={setActiveTaskbarId}
+              position="static"
+            />
+          </div>
         </section>
 
         <section className={styles.panel}>

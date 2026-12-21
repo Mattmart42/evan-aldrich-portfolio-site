@@ -42,7 +42,7 @@
   border: var(--border-thin) solid var(--color-border);
   background-color: var(--color-bg);
   color: var(--color-text-muted);
-  cursor: pointer;
+  cursor: var(--win-cursor-pointer);
 }
 
 .themeButtonActive {
@@ -203,4 +203,88 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border: var(--border-thin) solid var(--color-border);
+}
+
+.desktopPreview {
+  position: relative;
+  width: 100%;
+  height: var(--win-icon-preview-height);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--win-desktop-bg);
+  overflow: hidden;
+}
+
+.windowPreview {
+  min-height: var(--win-window-preview-height);
+  padding: var(--space-5);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--win-desktop-bg);
+  display: grid;
+  place-items: center;
+}
+
+.wmpPreview {
+  height: var(--wmp-preview-height);
+  padding: var(--space-5);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--win-desktop-bg);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.paintPreview {
+  height: var(--paint-preview-height);
+  padding: var(--space-5);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--win-desktop-bg);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.cursorGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .cursorGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cursorPadDefault,
+.cursorPadPointer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--border-thin) solid var(--color-border);
+  background-color: var(--win-desktop-bg);
+}
+
+.cursorPadDefault {
+  cursor: var(--win-cursor-default);
+}
+
+.cursorPadPointer {
+  cursor: var(--win-cursor-pointer);
+}
+
+.cursorPreviewImg {
+  width: var(--win-cursor-preview-size);
+  height: var(--win-cursor-preview-size);
+  image-rendering: pixelated;
+}
+
+.cursorPadLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--win-icon-label-text);
+  text-shadow: var(--win-icon-label-shadow);
+  text-align: center;
 }

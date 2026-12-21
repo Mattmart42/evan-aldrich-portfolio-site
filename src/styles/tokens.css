@@ -113,6 +113,217 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Classic Desktop / Taskbar tokens */
+  --win-desktop-bg: #1ca09b;
+  --win-face: #c0c0c0;
+  --win-highlight: #ffffff;
+  --win-light: #dfdfdf;
+  --win-shadow: #808080;
+  --win-dark-shadow: #000000;
+  --win-text: #000000;
+  --win-text-muted: #404040;
+  --win-accent: #000080;
+  --win-accent-text: #ffffff;
+  --win-sidebar-bg: #808080;
+  --win-sidebar-text: #dfdfdf;
+  --win-focus: #000000;
+  --win-flag-red: #ff0000;
+  --win-flag-green: #008000;
+  --win-flag-blue: #0000ff;
+  --win-flag-yellow: #ffff00;
+
+  --win-bevel-raised:
+    inset 1px 1px 0 var(--win-highlight),
+    inset -1px -1px 0 var(--win-dark-shadow),
+    inset 2px 2px 0 var(--win-light),
+    inset -2px -2px 0 var(--win-shadow);
+  --win-bevel-sunken:
+    inset 1px 1px 0 var(--win-dark-shadow),
+    inset -1px -1px 0 var(--win-highlight),
+    inset 2px 2px 0 var(--win-shadow),
+    inset -2px -2px 0 var(--win-light);
+  --win-bevel-tray:
+    inset 1px 1px 0 var(--win-shadow),
+    inset -1px -1px 0 var(--win-highlight);
+  --win-bevel-bar-top:
+    inset 0 1px 0 var(--win-light),
+    inset 0 2px 0 var(--win-highlight);
+  --win-dither-bg: repeating-conic-gradient(var(--win-face) 0% 25%, var(--win-highlight) 0% 50%) 50% / 2px 2px;
+
+  --win-taskbar-height: 2.5rem;
+  --win-taskbar-pad: 0.25rem;
+  --win-button-pad-x: 0.5rem;
+  --win-button-pad-y: 0.1875rem;
+  --win-divider-width: 2px;
+  --win-press-offset: 1px;
+  --win-icon-size: 1rem;
+  --win-menu-width: 14rem;
+  --win-menu-sidebar-width: 1.75rem;
+  --win-task-min-width: 5.5rem;
+  --win-task-max-width: 11.5rem;
+  --win-clock-min-width: 4.5rem;
+  --win-font-size: 0.8125rem;
+  --win-cursor-default: url('/cursors/win-arrow.png') 1 1, default;
+  --win-cursor-pointer: url('/cursors/win-pointer.png') 6 1, pointer;
+  --win-cursor-preview-size: 4.5rem;
+
+  /* Desktop Icon tokens */
+  --win-icon-folder: #f0d850;
+  --win-icon-folder-shade: #b89820;
+  --win-folder-yellow: #ecf23b;
+  --win-folder-tan: #cabcb3;
+  --win-folder-olive: #80870e;
+  --win-folder-outline: #88817c;
+  --win-folder-silver: #bebec6;
+  --win-recycle-gray: #858586;
+  --win-recycle-light: #c0c2bf;
+  --win-recycle-green: #038509;
+  --win-disk-gray: #868686;
+  --win-disk-cyan: #00f6ef;
+  --win-disk-yellow: #f2f609;
+  --win-disk-lime: #00f503;
+  --win-disk-green: #009002;
+  --win-paint-silver: #cacaca;
+  --win-paint-gray: #818181;
+  --win-paint-yellow: #ecf23c;
+  --win-paint-olive: #817f01;
+  --win-paint-blue: #0030ff;
+  --win-paint-navy: #000c83;
+  --win-paint-magenta: #ff3eff;
+  --win-paint-purple: #981781;
+  --win-paint-red: #ff2101;
+  --win-paint-crimson: #9a0300;
+  --win-paint-lime: #00fc00;
+  --win-paint-green: #028103;
+  --win-icon-cyan: #00d8d8;
+  --win-icon-magenta: #d840b8;
+  --win-icon-paper: #ffffff;
+  --win-icon-label-text: #ffffff;
+  --win-icon-label-shadow: 1px 1px 0 var(--win-dark-shadow);
+
+  --win-desktop-pad: 1rem;
+  --win-desktop-gap: 0.5rem;
+  --win-desktop-cell-w: 5.5rem;
+  --win-desktop-cell-h: 5.25rem;
+  --win-desktop-icon-size: 2.5rem;
+  --win-icon-label-pad-x: 0.25rem;
+  --win-icon-label-pad-y: 0.125rem;
+  --win-icon-label-size: 0.75rem;
+  --win-icon-preview-height: 18rem;
+
+  /* Classic Window tokens */
+  --win-title-inactive: #808080;
+  --win-title-inactive-text: #dfdfdf;
+  --win-window-body-bg: #ffffff;
+  --win-window-pad: 0.1875rem;
+  --win-window-width: 26rem;
+  --win-window-min-height: 11.25rem;
+  --win-window-max-height: 28rem;
+  --win-titlebar-height: 1.75rem;
+  --win-titlebar-pad-x: 0.375rem;
+  --win-ctrl-size: 1.25rem;
+  --win-ctrl-icon-size: 0.625rem;
+  --win-window-action-min-w: 4.5rem;
+  --win-window-preview-height: 20rem;
+  --win-resize-edge: 0.375rem;
+  --win-resize-corner: 0.75rem;
+  --win-resize-grip-size: 0.75rem;
+
+  /* Windows Media Player tokens */
+  --wmp-menu-bg: #ece9d8;
+  --wmp-menu-border: #aca899;
+  --wmp-screen-bg: #000000;
+  --wmp-status-text: #8fb2e6;
+  --wmp-status-line: #4a5568;
+  --wmp-trim-bar: linear-gradient(180deg, #f4f6fa 0%, #c7cdd8 55%, #8f9bb3 100%);
+  --wmp-trim-blue: linear-gradient(180deg, #9cb4df 0%, #5c7cb8 55%, #3f5d99 100%);
+  --wmp-deck-bg: linear-gradient(180deg, #a6bce2 0%, #6f8ec7 48%, #5472ad 100%);
+  --wmp-deck-border-top: #d6e2f5;
+  --wmp-deck-border-bottom: #2d4675;
+  --wmp-btn-bg: linear-gradient(180deg, #f7f9fc 0%, #d2dceb 55%, #a7b8d4 100%);
+  --wmp-btn-bg-active: linear-gradient(180deg, #a7b8d4 0%, #d2dceb 100%);
+  --wmp-btn-border: #2c4370;
+  --wmp-btn-icon: #162b52;
+  --wmp-btn-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0 rgba(36, 58, 102, 0.55);
+  --wmp-track-bg: linear-gradient(180deg, #435c8c 0%, #7d98c7 100%);
+  --wmp-track-border: #2a406b;
+  --wmp-thumb-bg: linear-gradient(180deg, #e8f5e9 0%, #6abf69 50%, #2e7d32 100%);
+  --wmp-vol-wedge: linear-gradient(90deg, #2e7d32 0%, #66bb6a 100%);
+  --wmp-vol-wedge-clip: polygon(0 100%, 100% 0, 100% 100%);
+
+  --wmp-menu-height: 1.5rem;
+  --wmp-trim-height: 1.125rem;
+  --wmp-status-height: 1.375rem;
+  --wmp-deck-pad-x: 0.625rem;
+  --wmp-deck-pad-y: 0.5rem;
+  --wmp-track-height: 0.375rem;
+  --wmp-thumb-w: 0.625rem;
+  --wmp-thumb-h: 1rem;
+  --wmp-play-size: 2.25rem;
+  --wmp-stop-size: 1.5rem;
+  --wmp-pill-w: 1.875rem;
+  --wmp-pill-h: 1.25rem;
+  --wmp-vol-width: 4.5rem;
+  --wmp-vol-height: 0.625rem;
+  --wmp-glyph-sm: 0.75rem;
+  --wmp-glyph-md: 1rem;
+  --wmp-radius-round: 9999px;
+  --wmp-radius-pill: 0.625rem;
+  --wmp-radius-xs: 2px;
+  --wmp-preview-height: 22rem;
+
+  /* Microsoft Paint tokens */
+  --paint-pasteboard: #808080;
+  --paint-canvas-bg: #ffffff;
+  --paint-handle-blue: #000080;
+
+  --paint-c1: #000000;
+  --paint-c2: #808080;
+  --paint-c3: #800000;
+  --paint-c4: #808000;
+  --paint-c5: #008000;
+  --paint-c6: #008080;
+  --paint-c7: #000080;
+  --paint-c8: #800080;
+  --paint-c9: #808040;
+  --paint-c10: #004040;
+  --paint-c11: #0080ff;
+  --paint-c12: #004080;
+  --paint-c13: #4000ff;
+  --paint-c14: #804000;
+
+  --paint-c15: #ffffff;
+  --paint-c16: #c0c0c0;
+  --paint-c17: #ff0000;
+  --paint-c18: #ffff00;
+  --paint-c19: #00ff00;
+  --paint-c20: #00ffff;
+  --paint-c21: #0000ff;
+  --paint-c22: #ff00ff;
+  --paint-c23: #ffff80;
+  --paint-c24: #00ff80;
+  --paint-c25: #80ffff;
+  --paint-c26: #8080ff;
+  --paint-c27: #ff0080;
+  --paint-c28: #ff8040;
+
+  --paint-menu-height: 1.375rem;
+  --paint-toolbox-w: 3.5rem;
+  --paint-tool-btn: 1.5rem;
+  --paint-tool-icon: 1rem;
+  --paint-tool-opts-h: 3.75rem;
+  --paint-scrollbar-size: 1rem;
+  --paint-handle-size: 3px;
+  --paint-palette-bar-h: 2.75rem;
+  --paint-active-well: 1.875rem;
+  --paint-active-chip: 0.9375rem;
+  --paint-swatch-size: 0.9375rem;
+  --paint-status-h: 1.375rem;
+  --paint-status-pane-w: 5.5rem;
+  --paint-preview-height: 24rem;
 }
 
 /* Light theme hook */

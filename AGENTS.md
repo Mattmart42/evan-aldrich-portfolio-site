@@ -31,14 +31,14 @@ src/styles/tokens.css    ALL design tokens (color, type, space, motion, z-index)
 src/styles/base.css      reset + global element styles only
 src/site/sections.ts     ordered list of sections; drives nav + render order
 src/sections/<Name>/     one folder per section: Name.tsx + Name.module.css
-src/components/          shared pieces (Header, Footer, Photo, clip/)
+src/components/          shared pieces (Header, Footer, Photo, Taskbar, DesktopIcons, Window, MediaPlayer, Paint, clip/)
 src/playground/          dev-only token & section lab (rendered via playground.html)
 playground.html          dev-only style/component lab (noindex)
 src/experience/config.ts experience feature flags (all false by default)
 src/motion/              lazy GSAP/Lenis motion helpers & hooks (README.md)
 src/layers/              fixed StageLayer canvas, scene registry, demo scene (README.md)
 src/audio/               Web Audio engine, React bindings, EnterGate, MuteToggle (README.md)
-public/                  static files (favicon.svg, og-placeholder.svg, robots.txt, sitemap.xml, audio/)
+public/                  static files (favicon.svg, og-placeholder.svg, robots.txt, sitemap.xml, audio/, cursors/)
 briefs/                  one-time build briefs
 DESIGN.md                creative direction (human-owned)
 ```

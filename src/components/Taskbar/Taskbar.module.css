@@ -1,0 +1,220 @@
+.taskbar {
+  display: flex;
+  align-items: center;
+  gap: var(--win-taskbar-pad);
+  min-height: var(--win-taskbar-height);
+  padding: var(--win-taskbar-pad);
+  background-color: var(--win-face);
+  color: var(--win-text);
+  box-shadow: var(--win-bevel-bar-top);
+  font-family: var(--font-body);
+  font-size: var(--win-font-size);
+  line-height: var(--leading-tight);
+  user-select: none;
+}
+
+.fixed {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--z-nav);
+}
+
+.static {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  z-index: var(--z-nav);
+}
+
+.startArea {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.startButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--win-button-pad-y) var(--win-button-pad-x);
+  border: 0;
+  background-color: var(--win-face);
+  color: var(--win-text);
+  box-shadow: var(--win-bevel-raised);
+  font-weight: var(--weight-bold);
+  cursor: var(--win-cursor-pointer);
+}
+
+.startButton:focus-visible {
+  outline: var(--border-thin) dotted var(--win-focus);
+  outline-offset: calc(var(--space-1) * -1);
+}
+
+.startButton:active,
+.pressed {
+  box-shadow: var(--win-bevel-sunken);
+  transform: translate(var(--win-press-offset), var(--win-press-offset));
+}
+
+.startLabel {
+  letter-spacing: var(--tracking-normal);
+}
+
+.divider {
+  flex-shrink: 0;
+  width: var(--win-divider-width);
+  align-self: stretch;
+  margin-block: var(--win-press-offset);
+  background-color: var(--win-shadow);
+  border-right: var(--border-thin) solid var(--win-highlight);
+}
+
+.taskList {
+  display: flex;
+  align-items: center;
+  gap: var(--win-taskbar-pad);
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.taskList::-webkit-scrollbar {
+  display: none;
+}
+
+.taskButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 1 var(--win-task-max-width);
+  min-width: var(--win-task-min-width);
+  padding: var(--win-button-pad-y) var(--win-button-pad-x);
+  border: 0;
+  background-color: var(--win-face);
+  color: var(--win-text);
+  box-shadow: var(--win-bevel-raised);
+  text-align: left;
+  cursor: var(--win-cursor-pointer);
+}
+
+.taskButton:focus-visible {
+  outline: var(--border-thin) dotted var(--win-focus);
+  outline-offset: calc(var(--space-1) * -1);
+}
+
+.taskButton:active {
+  box-shadow: var(--win-bevel-sunken);
+  transform: translate(var(--win-press-offset), var(--win-press-offset));
+}
+
+.taskActive {
+  background: var(--win-dither-bg);
+  box-shadow: var(--win-bevel-sunken);
+  font-weight: var(--weight-bold);
+}
+
+.taskTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--win-icon-size);
+  height: var(--win-icon-size);
+}
+
+.tray {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  align-self: stretch;
+  padding: var(--win-button-pad-y) var(--win-button-pad-x);
+  background-color: var(--win-face);
+  box-shadow: var(--win-bevel-tray);
+}
+
+.clock {
+  min-width: var(--win-clock-min-width);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--win-text);
+}
+
+.startMenu {
+  position: absolute;
+  left: var(--win-taskbar-pad);
+  bottom: calc(100% - var(--win-taskbar-pad));
+  z-index: var(--z-overlay);
+  display: flex;
+  width: var(--win-menu-width);
+  padding: var(--win-press-offset);
+  background-color: var(--win-face);
+  color: var(--win-text);
+  box-shadow: var(--win-bevel-raised);
+}
+
+.menuSidebar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--win-menu-sidebar-width);
+  flex-shrink: 0;
+  padding: var(--space-2) 0;
+  background-color: var(--win-sidebar-bg);
+  color: var(--win-sidebar-text);
+}
+
+.menuBannerText {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: var(--win-press-offset);
+}
+
+.menuItemWithSeparator {
+  margin-top: var(--win-press-offset);
+  padding-top: var(--win-press-offset);
+  border-top: var(--border-thin) solid var(--win-shadow);
+  box-shadow: inset 0 var(--border-thin) 0 var(--win-highlight);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--win-text);
+  text-decoration: none;
+  text-align: left;
+  cursor: var(--win-cursor-pointer);
+}
+
+.menuItem:hover,
+.menuItem:focus-visible {
+  background-color: var(--win-accent);
+  color: var(--win-accent-text);
+  outline: none;
+}
+
+.menuItemLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
